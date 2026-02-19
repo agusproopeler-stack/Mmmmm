@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinta Di Koridor Sekolah</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    
+    :root {
+      --bg-color: #1a1a2e;
+      --surface-color: #16213e;
+      --text-color: #eaeaea;
+      --primary-color: #e94560;
+      --secondary-color: #533483;
+    }
+    
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+    
+    .novel-text {
+      font-family: 'Crimson Text', serif;
+    }
+    
+    /* Character Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    @keyframes blink {
+      0%, 90%, 100% { opacity: 1; }
+      95% { opacity: 0; }
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.1); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-100px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(100px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    
+    @keyframes blush {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes petals {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100%) rotate(360deg); opacity: 0; }
+    }
+    
+    .character {
+      animation: breathe 3s ease-in-out infinite;
+    }
+    
+    .character-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .character-eyes {
+      animation: blink 4s ease-in-out infinite;
+    }
+    
+    .heart-animation {
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    .slide-left {
+      animation: slideInLeft 0.6s ease-out forwards;
+    }
+    
+    .slide-right {
+      animation: slideInRight 0.6s ease-out forwards;
+    }
+    
+    .blush {
+      animation: blush 2s ease-in-out infinite;
+    }
+    
+    /* Petal Animation */
+    .petal {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      border-radius: 50% 0 50% 50%;
+      animation: petals 6s linear infinite;
+      opacity: 0.7;
+    }
+    
+    /* Dialog Box */
+    .dialog-box {
+      background: linear-gradient(180deg, rgba(22, 33, 62, 0.95), rgba(26, 26, 46, 0.98));
+      border: 2px solid var(--primary-color);
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+    }
+    
+    /* Choice Buttons */
+    .choice-btn {
+      background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+      border: none;
+      border-radius: 25px;
+      padding: 15px 30px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+    }
+    
+    .choice-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(233, 69, 96, 0.5);
+    }
+    
+    /* Music Button */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .music-btn.playing {
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+    
+    /* Progress Bar */
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    
+    /* Name Tag */
+    .name-tag {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      padding: 8px 20px;
+      border-radius: 20px 20px 0 0;
+      display: inline-block;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    /* Scene backgrounds */
+    .bg-school {
+      background: linear-gradient(180deg, #87CEEB 0%, #E0F7FF 50%, #98FB98 100%);
+    }
+    
+    .bg-sunset {
+      background: linear-gradient(180deg, #FF6B6B 0%, #FFE66D 30%, #4ECDC4 100%);
+    }
+    
+    .bg-night {
+      background: linear-gradient(180deg, #0F0C29 0%, #302B63 50%, #24243E 100%);
+    }
+    
+    .bg-rain {
+      background: linear-gradient(180deg, #4B79A1 0%, #283E51 100%);
+    }
+    
+    .bg-classroom {
+      background: linear-gradient(180deg, #F5F5DC 0%, #DEB887 100%);
+    }
+    
+    .bg-rooftop {
+      background: linear-gradient(180deg, #00B4DB 0%, #0083B0 100%);
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 4px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="h-full w-full relative"><!-- Music Button --> <button id="musicBtn" class="music-btn" onclick="toggleMusic()">
+    <svg id="musicIcon" width="24" height="24" viewbox="0 0 24 24" fill="white"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+    </svg></button> <!-- Progress Bar -->
+   <div class="fixed top-0 left-0 right-0 h-1 bg-gray-800 z-50">
+    <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+   </div><!-- Main Menu -->
+   <div id="mainMenu" class="h-full w-full flex flex-col items-center justify-center relative overflow-hidden"><!-- Animated Background -->
+    <div class="absolute inset-0 bg-gradient-to-b from-pink-900 via-purple-900 to-indigo-900"><!-- Petals -->
+     <div class="petal" style="left: 10%; animation-delay: 0s;"></div>
+     <div class="petal" style="left: 20%; animation-delay: 1s;"></div>
+     <div class="petal" style="left: 30%; animation-delay: 2s;"></div>
+     <div class="petal" style="left: 40%; animation-delay: 0.5s;"></div>
+     <div class="petal" style="left: 50%; animation-delay: 1.5s;"></div>
+     <div class="petal" style="left: 60%; animation-delay: 2.5s;"></div>
+     <div class="petal" style="left: 70%; animation-delay: 0.3s;"></div>
+     <div class="petal" style="left: 80%; animation-delay: 1.3s;"></div>
+     <div class="petal" style="left: 90%; animation-delay: 2.3s;"></div>
+    </div><!-- Characters Preview -->
+    <div class="absolute bottom-0 left-0 right-0 flex justify-center items-end"><!-- Rifky Silhouette -->
+     <div class="slide-left opacity-80">
+      <svg width="200" height="350" viewbox="0 0 200 350"><defs>
+        <lineargradient id="boyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#533483" />
+         <stop offset="100%" style="stop-color:#1a1a2e" />
+        </lineargradient>
+       </defs> <!-- Body --> <ellipse cx="100" cy="320" rx="40" ry="20" fill="url(#boyGrad)" opacity="0.5" /> <rect x="70" y="180" width="60" height="120" rx="10" fill="url(#boyGrad)" /> <!-- Head --> <circle cx="100" cy="140" r="50" fill="url(#boyGrad)" /> <!-- Hair --> <path d="M55 120 Q100 80 145 120 Q150 100 140 90 Q100 60 60 90 Q50 100 55 120" fill="#1a1a2e" />
+      </svg>
+     </div><!-- Sinta Silhouette -->
+     <div class="slide-right opacity-80">
+      <svg width="200" height="350" viewbox="0 0 200 350"><defs>
+        <lineargradient id="girlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#e94560" />
+         <stop offset="100%" style="stop-color:#533483" />
+        </lineargradient>
+       </defs> <!-- Body --> <ellipse cx="100" cy="320" rx="45" ry="20" fill="url(#girlGrad)" opacity="0.5" /> <path d="M60 180 Q100 170 140 180 L150 300 Q100 310 50 300 Z" fill="url(#girlGrad)" /> <!-- Head --> <circle cx="100" cy="130" r="45" fill="url(#girlGrad)" /> <!-- Hair --> <path d="M45 130 Q40 80 100 70 Q160 80 155 130 Q160 180 140 220 L100 200 L60 220 Q40 180 45 130" fill="#1a1a2e" />
+      </svg>
+     </div>
+    </div><!-- Title -->
+    <div class="relative z-10 text-center fade-in">
+     <h1 id="gameTitle" class="text-5xl md:text-7xl font-bold mb-4" style="font-family: 'Crimson Text', serif; color: #e94560; text-shadow: 0 0 30px rgba(233, 69, 96, 0.5);">Cinta Di Koridor Sekolah</h1>
+     <p class="text-xl md:text-2xl text-pink-200 mb-2 novel-text italic">"Ketika cinta datang tanpa diundang..."</p>
+     <p class="text-lg text-pink-300 mb-8">Visual Novel Romantis • Rifky &amp; Sinta</p><!-- Hearts -->
+     <div class="flex justify-center gap-4 mb-8"><span class="text-4xl heart-animation">💕</span> <span class="text-4xl heart-animation" style="animation-delay: 0.2s;">💖</span> <span class="text-4xl heart-animation" style="animation-delay: 0.4s;">💕</span>
+     </div><!-- Menu Buttons -->
+     <div class="flex flex-col gap-4 items-center"><button onclick="startGame()" class="choice-btn text-lg px-10 py-4"> 🌸 Mulai Cerita Baru </button> <button onclick="continueGame()" class="choice-btn text-lg px-10 py-4 opacity-80"> 📖 Lanjutkan Cerita </button>
+     </div>
+     <p class="mt-8 text-pink-400 text-sm">⏱️ Durasi: ~3 jam • 📚 20 Chapter • 💝 Multiple Endings</p>
+    </div>
+   </div><!-- Game Screen -->
+   <div id="gameScreen" class="h-full w-full hidden flex flex-col relative"><!-- Scene Background -->
+    <div id="sceneBackground" class="absolute inset-0 transition-all duration-1000 bg-school"><!-- Dynamic Background Elements -->
+     <div id="bgElements"></div>
+    </div><!-- Characters Container -->
+    <div id="charactersContainer" class="absolute bottom-32 left-0 right-0 flex justify-center items-end gap-4 px-4"><!-- Characters will be inserted here -->
+    </div><!-- Chapter Title Overlay -->
+    <div id="chapterOverlay" class="absolute inset-0 bg-black bg-opacity-80 flex items-center justify-center z-40 hidden">
+     <div class="text-center fade-in">
+      <p class="text-pink-400 text-xl mb-2">Chapter</p>
+      <h2 id="chapterTitle" class="text-4xl md:text-6xl font-bold text-white mb-4" style="font-family: 'Crimson Text', serif;"></h2>
+      <p id="chapterSubtitle" class="text-xl text-pink-300 italic"></p>
+     </div>
+    </div><!-- Dialog Box -->
+    <div class="absolute bottom-0 left-0 right-0 p-4 z-30">
+     <div class="dialog-box p-6 max-w-4xl mx-auto"><!-- Speaker Name -->
+      <div id="speakerName" class="name-tag text-white mb-2">
+       Narasi
+      </div><!-- Dialog Text -->
+      <div id="dialogText" class="novel-text text-xl md:text-2xl leading-relaxed text-gray-100 min-h-[100px] mb-4">
+       Klik untuk memulai cerita...
+      </div><!-- Choices Container -->
+      <div id="choicesContainer" class="flex flex-col gap-3 hidden">
+      </div><!-- Navigation -->
+      <div class="flex justify-between items-center mt-4 pt-4 border-t border-pink-800"><button onclick="previousDialog()" class="text-pink-400 hover:text-pink-300 transition-colors"> ◀ Sebelumnya </button>
+       <div class="flex gap-4"><button onclick="saveGame()" class="text-pink-400 hover:text-pink-300 transition-colors text-sm"> 💾 Simpan </button> <button onclick="goToMenu()" class="text-pink-400 hover:text-pink-300 transition-colors text-sm"> 🏠 Menu </button>
+       </div><button onclick="nextDialog()" class="text-pink-400 hover:text-pink-300 transition-colors"> Lanjut ▶ </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Save Notification -->
+   <div id="saveNotification" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-3 rounded-full hidden z-50 fade-in">
+    ✓ Cerita berhasil disimpan!
+   </div>
+  </div><!-- Audio Element -->
+  <audio id="bgMusic" loop><source src="dark.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    // ============ CONFIGURATION ============
+    const defaultConfig = {
+      game_title: "Cinta Di Koridor Sekolah",
+      primary_color: "#e94560",
+      secondary_color: "#533483",
+      bg_color: "#1a1a2e",
+      text_color: "#eaeaea",
+      surface_color: "#16213e"
+    };
+    
+    let config = { ...defaultConfig };
+    let currentChapter = 0;
+    let currentScene = 0;
+    let currentDialog = 0;
+    let savedChoices = [];
+    let isPlaying = false;
+    let gameData = [];
+    
+    // ============ STORY DATA ============
+    const story = [
+      // CHAPTER 1: Pertemuan Pertama
+      {
+        chapter: 1,
+        title: "Pertemuan Pertama",
+        subtitle: "Di koridor yang ramai, mata kita bertemu...",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "SMK Negeri 1 Citra Bangsa, sebuah sekolah kejuruan yang terletak di pusat kota. Di sinilah cerita ini bermula...", characters: [] },
+              { speaker: "Narasi", text: "Pagi yang cerah menyambut hari pertama semester baru. Dedaunan berguguran tertiup angin, membawa aroma musim semi yang menyegarkan.", characters: [] },
+              { speaker: "Narasi", text: "Di antara hiruk pikuk siswa yang berlalu lalang, seorang pemuda berjalan dengan langkah santai sambil menenteng tas ransel hitamnya.", characters: ["rifky-normal"] },
+              { speaker: "Rifky", text: "Hmm... kelas 11 DKV ya. Semoga tahun ini lebih seru dari tahun lalu.", characters: ["rifky-thinking"] },
+              { speaker: "Narasi", text: "Rifky Pratama, siswa kelas 11 jurusan Desain Komunikasi Visual. Rambutnya yang sedikit berantakan dan senyum ramahnya menjadi ciri khasnya.", characters: ["rifky-smile"] },
+              { speaker: "Rifky", text: "Aduh, aku harus cepat! Kelasnya di lantai 3 dan sebentar lagi bel berbunyi!", characters: ["rifky-panic"] },
+              { speaker: "Narasi", text: "Rifky berlari menaiki tangga dengan terburu-buru. Napasnya memburu saat ia hampir mencapai lantai 3.", characters: ["rifky-panic"] },
+              { speaker: "Narasi", text: "BRUK!", characters: [] },
+              { speaker: "Narasi", text: "Tanpa sengaja, Rifky menabrak seseorang di tikungan koridor. Buku-buku berserakan di lantai.", characters: ["rifky-shock", "sinta-shock"] },
+              { speaker: "Rifky", text: "A-aduh! Maaf! Maaf banget! Aku nggak sengaja!", characters: ["rifky-panic"] },
+              { speaker: "Narasi", text: "Rifky dengan cepat berlutut untuk membantu mengumpulkan buku-buku yang berserakan.", characters: ["rifky-worried"] },
+              { speaker: "???", text: "Ah... nggak apa-apa kok. Aku juga kurang hati-hati.", characters: ["sinta-shy"] },
+              { speaker: "Narasi", text: "Suara itu... begitu lembut. Rifky mengangkat wajahnya dan waktu seolah berhenti.", characters: ["rifky-blush", "sinta-normal"] },
+              { speaker: "Narasi", text: "Di hadapannya, seorang gadis dengan rambut panjang hitam legam dan mata yang jernih seperti danau di pagi hari. Seragam putih-abunya rapi, dengan dasi merah yang menandakan ia siswa kelas 12.", characters: ["rifky-blush", "sinta-smile"] },
+              { speaker: "Rifky", text: "(Deg... jantungku kenapa berdetak sekencang ini?)", characters: ["rifky-blush"] },
+              { speaker: "Sinta", text: "Hei? Kamu baik-baik saja? Wajahmu merah...", characters: ["sinta-worried"] },
+              { speaker: "Rifky", text: "E-eh?! I-iya! Aku baik-baik saja! Hehe... cuma kepanasan!", characters: ["rifky-nervous"] },
+              { speaker: "Sinta", text: "Hmm... kalau begitu, hati-hati ya. Jangan lari-lari di koridor.", characters: ["sinta-smile"] },
+              { speaker: "Narasi", text: "Gadis itu tersenyum manis sebelum melanjutkan perjalanannya. Rifky masih terpaku di tempatnya.", characters: ["rifky-lovestruck"] },
+              { speaker: "Rifky", text: "Siapa... dia?", characters: ["rifky-lovestruck"] },
+              { speaker: "Narasi", text: "Tanpa Rifky sadari, salah satu buku masih tertinggal di tangannya. Sebuah buku catatan dengan nama yang tertulis rapi di sampulnya.", characters: ["rifky-surprised"] },
+              { speaker: "Rifky", text: "'Sinta Maharani - XII IPA 1'... Sinta...", characters: ["rifky-soft"] },
+              { speaker: "Rifky", text: "Nama yang indah...", characters: ["rifky-smile"] }
+            ]
+          },
+          {
+            background: "classroom",
+            dialogs: [
+              { speaker: "Narasi", text: "Di kelas 11 DKV, Rifky duduk di kursinya dengan pikiran yang masih melayang.", characters: ["rifky-daydream"] },
+              { speaker: "Teman", text: "Woi Rifky! Kok bengong? Mikirin apa sih?", characters: ["rifky-surprised"] },
+              { speaker: "Rifky", text: "E-eh? Nggak, nggak ada apa-apa!", characters: ["rifky-nervous"] },
+              { speaker: "Teman", text: "Halah, pasti ada cewek! Wajahmu merah tuh!", characters: ["rifky-blush"] },
+              { speaker: "Rifky", text: "Apaan sih! Udah ah, fokus ke pelajaran!", characters: ["rifky-embarrassed"] },
+              { speaker: "Narasi", text: "Tapi bagaimana Rifky bisa fokus kalau bayangan gadis itu terus muncul di benaknya?", characters: ["rifky-daydream"] },
+              { speaker: "Rifky", text: "(Sinta... aku harus mengembalikan buku ini. Tapi... apa aku akan bertemu dengannya lagi?)", characters: ["rifky-thinking"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 2: Mengembalikan Buku
+      {
+        chapter: 2,
+        title: "Alasan Untuk Bertemu",
+        subtitle: "Sebuah buku menjadi jembatan di antara kita...",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Jam istirahat tiba. Rifky berdiri di depan kelas XII IPA 1 dengan jantung berdebar.", characters: ["rifky-nervous"] },
+              { speaker: "Rifky", text: "(Tenang Rifky... kamu cuma mau mengembalikan buku. Nggak ada yang aneh kan?)", characters: ["rifky-nervous"] },
+              { speaker: "Rifky", text: "(Tapi kenapa rasanya deg-degan banget ya?)", characters: ["rifky-blush"] },
+              { speaker: "Narasi", text: "Dengan memberanikan diri, Rifky mengetuk pintu kelas.", characters: ["rifky-determined"] },
+              { speaker: "Siswa", text: "Ya? Cari siapa?", characters: ["rifky-normal"] },
+              { speaker: "Rifky", text: "Permisi... apa Sinta Maharani ada?", characters: ["rifky-nervous"] },
+              { speaker: "Siswa", text: "Sinta? Oh, dia lagi di perpustakaan. Biasanya di pojok dekat jendela.", characters: ["rifky-normal"] },
+              { speaker: "Rifky", text: "Terima kasih!", characters: ["rifky-smile"] },
+              { speaker: "Narasi", text: "Rifky bergegas menuju perpustakaan. Jantungnya berdetak semakin kencang setiap langkahnya.", characters: ["rifky-determined"] }
+            ]
+          },
+          {
+            background: "classroom",
+            dialogs: [
+              { speaker: "Narasi", text: "Perpustakaan sekolah memiliki suasana yang tenang dan sejuk. Aroma buku tua bercampur dengan harum bunga dari taman di luar jendela.", characters: [] },
+              { speaker: "Narasi", text: "Dan di sana, di pojok dekat jendela, Rifky melihatnya.", characters: ["sinta-reading"] },
+              { speaker: "Narasi", text: "Sinta duduk dengan anggun, rambutnya tergerai indah saat ia membaca dengan serius. Cahaya matahari yang masuk dari jendela membuat sosoknya seperti bidadari.", characters: ["sinta-reading"] },
+              { speaker: "Rifky", text: "(Cantik banget...)", characters: ["rifky-lovestruck"] },
+              { speaker: "Rifky", text: "E-ehm... permisi?", characters: ["rifky-nervous"] },
+              { speaker: "Sinta", text: "Hmm?", characters: ["sinta-surprised"] },
+              { speaker: "Narasi", text: "Sinta mengangkat wajahnya. Matanya membulat saat mengenali Rifky.", characters: ["sinta-surprised"] },
+              { speaker: "Sinta", text: "Ah! Kamu yang tadi pagi kan?", characters: ["sinta-smile"] },
+              { speaker: "Rifky", text: "I-iya! Aku mau mengembalikan ini...", characters: ["rifky-blush"] },
+              { speaker: "Narasi", text: "Rifky menyerahkan buku catatan milik Sinta.", characters: ["rifky-nervous"] },
+              { speaker: "Sinta", text: "Bukuku! Ya ampun, aku baru sadar kalau ketinggalan. Terima kasih banyak!", characters: ["sinta-happy"] },
+              { speaker: "Rifky", text: "Sama-sama. Maaf ya soal tadi pagi...", characters: ["rifky-apologetic"] },
+              { speaker: "Sinta", text: "Sudah kubilang nggak apa-apa kok. Oh iya, aku belum tahu namamu.", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Rifky. Rifky Pratama, kelas 11 DKV.", characters: ["rifky-smile"] },
+              { speaker: "Sinta", text: "Rifky... nama yang bagus. Aku Sinta Maharani, kelas 12 IPA 1. Salam kenal!", characters: ["sinta-smile"] },
+              { speaker: "Narasi", text: "Sinta mengulurkan tangannya untuk berjabat tangan. Rifky dengan ragu menyambutnya.", characters: ["rifky-blush", "sinta-smile"] },
+              { speaker: "Rifky", text: "(Tangannya... halus dan hangat...)", characters: ["rifky-blush"] },
+              { speaker: "Sinta", text: "Kamu jurusan DKV ya? Pasti jago gambar dong!", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Ah, nggak juga sih. Masih belajar. Kak Sinta kelas IPA berarti jago hitung-hitungan ya?", characters: ["rifky-smile"] },
+              { speaker: "Sinta", text: "Ehehe, lumayan lah. Tapi kadang pusing juga sama rumus-rumus.", characters: ["sinta-laugh"] },
+              { speaker: "Narasi", text: "Keduanya tertawa bersama. Sebuah awal yang manis dari sebuah pertemanan... atau mungkin lebih?", characters: ["rifky-happy", "sinta-laugh"] },
+              {
+                speaker: "Sinta",
+                text: "Oh iya, Rifky. Kamu suka baca buku apa?",
+                characters: ["sinta-curious"],
+                choices: [
+                  { text: "Novel romantis", next: "romantic" },
+                  { text: "Buku desain", next: "design" },
+                  { text: "Apapun yang menarik", next: "anything" }
+                ]
+              }
+            ]
+          },
+          {
+            background: "classroom",
+            id: "romantic",
+            dialogs: [
+              { speaker: "Rifky", text: "Hmm... sebenarnya aku suka baca novel romantis. Tapi jangan bilang siapa-siapa ya!", characters: ["rifky-embarrassed"] },
+              { speaker: "Sinta", text: "Hahaha! Serius? Nggak nyangka lho!", characters: ["sinta-laugh"] },
+              { speaker: "Rifky", text: "Kenapa? Emang cowok nggak boleh baca novel romantis?", characters: ["rifky-pout"] },
+              { speaker: "Sinta", text: "Boleh kok! Malah unik. Aku juga suka baca novel romantis lho.", characters: ["sinta-wink"] },
+              { speaker: "Rifky", text: "Benarkah?! Kak Sinta suka novel apa?", characters: ["rifky-excited"] },
+              { speaker: "Sinta", text: "Aku suka yang tema high school romance. Gimana ya... rasanya lebih relate aja.", characters: ["sinta-thinking"] },
+              { speaker: "Rifky", text: "(High school romance... kayak kita sekarang dong?)", characters: ["rifky-blush"] }
+            ]
+          },
+          {
+            background: "classroom",
+            id: "design",
+            dialogs: [
+              { speaker: "Rifky", text: "Kalau aku sih lebih suka buku desain. Belajar teknik-teknik baru gitu.", characters: ["rifky-thinking"] },
+              { speaker: "Sinta", text: "Wah, serius banget sama jurusannya ya!", characters: ["sinta-impressed"] },
+              { speaker: "Rifky", text: "Hehe, iya. Soalnya aku pengen jadi desainer grafis yang hebat.", characters: ["rifky-determined"] },
+              { speaker: "Sinta", text: "Aku yakin kamu pasti bisa! Semangat ya, Rifky!", characters: ["sinta-encouraging"] },
+              { speaker: "Rifky", text: "(Dia... menyemangatiku? Kenapa rasanya seneng banget ya...)", characters: ["rifky-happy"] }
+            ]
+          },
+          {
+            background: "classroom",
+            id: "anything",
+            dialogs: [
+              { speaker: "Rifky", text: "Aku sih baca apapun yang menarik. Nggak pilih-pilih.", characters: ["rifky-smile"] },
+              { speaker: "Sinta", text: "Sama dong! Aku juga gitu. Dari fiksi sampai non-fiksi, semuanya menarik.", characters: ["sinta-happy"] },
+              { speaker: "Rifky", text: "Kalau gitu, kita cocok ya, Kak!", characters: ["rifky-grin"] },
+              { speaker: "Sinta", text: "Hehe, iya juga ya.", characters: ["sinta-blush"] },
+              { speaker: "Rifky", text: "(Dia... tersipu? Lucu banget...)", characters: ["rifky-lovestruck"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 3: Kedekatan yang Tumbuh
+      {
+        chapter: 3,
+        title: "Hari-Hari Bersamamu",
+        subtitle: "Tanpa disadari, kau selalu ada di pikiranku...",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Seminggu telah berlalu sejak pertemuan pertama mereka. Tanpa disadari, Rifky dan Sinta semakin sering bertemu.", characters: [] },
+              { speaker: "Narasi", text: "Entah di kantin, di koridor, atau di perpustakaan... seolah ada benang tak kasat mata yang menghubungkan mereka.", characters: ["rifky-smile", "sinta-smile"] },
+              { speaker: "Rifky", text: "Kak Sinta! Kebetulan ketemu lagi!", characters: ["rifky-happy"] },
+              { speaker: "Sinta", text: "Hehe, iya nih. Kamu mau ke mana?", characters: ["sinta-smile"] },
+              { speaker: "Rifky", text: "Mau ke kantin. Kak Sinta mau ikut?", characters: ["rifky-inviting"] },
+              { speaker: "Sinta", text: "Boleh! Kebetulan aku juga lapar.", characters: ["sinta-happy"] },
+              { speaker: "Narasi", text: "Keduanya berjalan bersama menuju kantin. Siswa-siswa lain mulai berbisik melihat mereka.", characters: ["rifky-normal", "sinta-normal"] },
+              { speaker: "Siswa 1", text: "(Psst, lihat deh! Si Sinta sama anak DKV itu lagi!)", characters: [] },
+              { speaker: "Siswa 2", text: "(Iya ya, mereka makin sering bareng. Pacaran kali?)", characters: [] },
+              { speaker: "Rifky", text: "(Rasanya semua orang melihat kita... tapi kenapa aku nggak peduli ya?)", characters: ["rifky-thinking"] }
+            ]
+          },
+          {
+            background: "sunset",
+            dialogs: [
+              { speaker: "Narasi", text: "Sore hari di atap sekolah. Langit berwarna jingga keemasan yang indah.", characters: [] },
+              { speaker: "Sinta", text: "Rifky, kamu pernah ke sini sebelumnya?", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Belum. Ini pertama kalinya. Ternyata pemandangannya bagus banget ya.", characters: ["rifky-amazed"] },
+              { speaker: "Sinta", text: "Iya kan? Ini tempat favoritku. Kalau lagi stres sama pelajaran, aku sering ke sini.", characters: ["sinta-peaceful"] },
+              { speaker: "Rifky", text: "Kak Sinta stres juga? Kupikir kakak selalu tenang.", characters: ["rifky-surprised"] },
+              { speaker: "Sinta", text: "Haha, nggak lah. Kelas 12 itu berat, Rifky. Apalagi persiapan SNMPTN.", characters: ["sinta-tired"] },
+              { speaker: "Rifky", text: "Oh iya ya... tahun depan Kak Sinta lulus...", characters: ["rifky-sad"] },
+              { speaker: "Narasi", text: "Suasana hening sesaat. Rifky baru menyadari bahwa waktu mereka bersama... terbatas.", characters: ["rifky-sad", "sinta-sad"] },
+              { speaker: "Sinta", text: "Kok tiba-tiba murung?", characters: ["sinta-worried"] },
+              { speaker: "Rifky", text: "Nggak... cuma mikir aja. Kalau Kak Sinta lulus, pasti nggak akan ketemu lagi.", characters: ["rifky-melancholy"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-touched"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-soft"] },
+              { speaker: "Narasi", text: "Sinta menatap Rifky dengan lembut. Ada sesuatu di matanya yang membuat jantung Rifky berdetak kencang.", characters: ["rifky-nervous", "sinta-tender"] },
+              { speaker: "Sinta", text: "Kita masih punya waktu, kan? Lagipula... siapa bilang kita nggak akan bertemu lagi setelah aku lulus?", characters: ["sinta-smile"] },
+              { speaker: "Rifky", text: "Maksud Kak Sinta?", characters: ["rifky-hopeful"] },
+              { speaker: "Sinta", text: "Hmm... gimana ya. Aku cuma merasa... pertemuan kita bukan kebetulan.", characters: ["sinta-meaningful"] },
+              { speaker: "Narasi", text: "Angin sore berhembus lembut, membawa kelopak bunga sakura yang beterbangan. Dalam momen itu, keduanya saling menatap tanpa kata.", characters: ["rifky-lovestruck", "sinta-gentle"] },
+              { speaker: "Rifky", text: "(Jantungku... kenapa berdetak sekencang ini? Apa yang kurasakan ini...)", characters: ["rifky-heartbeat"] },
+              { speaker: "Sinta", text: "(Rifky... kenapa aku selalu senang kalau di dekatmu?)", characters: ["sinta-heartbeat"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 4: Perasaan yang Tumbuh
+      {
+        chapter: 4,
+        title: "Perasaan yang Tak Terucap",
+        subtitle: "Ada yang ingin kukatakan, tapi aku takut...",
+        scenes: [
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "Malam hari, di kamar Rifky. Ia berbaring di kasur sambil menatap langit-langit.", characters: ["rifky-thinking"] },
+              { speaker: "Rifky", text: "Sinta...", characters: ["rifky-daydream"] },
+              { speaker: "Rifky", text: "Apa ini yang namanya jatuh cinta?", characters: ["rifky-wondering"] },
+              { speaker: "Narasi", text: "Rifky mengambil ponselnya dan membuka galeri. Ada beberapa foto yang diam-diam ia ambil bersama Sinta.", characters: ["rifky-looking-phone"] },
+              { speaker: "Rifky", text: "Tiap kali lihat foto ini... jantungku selalu berdebar.", characters: ["rifky-blushing-smile"] },
+              { speaker: "Rifky", text: "Tapi... apa Kak Sinta punya perasaan yang sama?", characters: ["rifky-worried"] },
+              { speaker: "Rifky", text: "Dia kan kakak kelas, pintar, cantik... mana mau sama aku.", characters: ["rifky-insecure"] },
+              { speaker: "Narasi", text: "Rifky menghela napas panjang. Perasaan ini begitu membingungkan sekaligus menyenangkan.", characters: ["rifky-conflicted"] },
+              { speaker: "Rifky", text: "Tapi... aku harus jujur sama diriku sendiri.", characters: ["rifky-determined"] },
+              { speaker: "Rifky", text: "Aku... menyukai Kak Sinta.", characters: ["rifky-confession-self"] }
+            ]
+          },
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "Sementara itu, di kediaman Sinta...", characters: ["sinta-thinking"] },
+              { speaker: "Sinta", text: "Hmm...", characters: ["sinta-daydream"] },
+              { speaker: "Narasi", text: "Sinta duduk di meja belajarnya, tapi buku fisikanya tidak terbuka sama sekali.", characters: ["sinta-distracted"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-soft-smile"] },
+              { speaker: "Sinta", text: "Kenapa sih aku selalu kepikiran dia?", characters: ["sinta-blushing"] },
+              { speaker: "Narasi", text: "Teman sekamar Sinta, Dina, masuk ke kamar.", characters: ["sinta-surprised"] },
+              { speaker: "Dina", text: "Sinta? Kok senyum-senyum sendiri? Mikirin siapa sih?", characters: ["sinta-embarrassed"] },
+              { speaker: "Sinta", text: "E-eh?! Nggak kok! Nggak mikirin siapa-siapa!", characters: ["sinta-flustered"] },
+              { speaker: "Dina", text: "Halah, pasti si Rifky kan? Anak DKV itu?", characters: ["sinta-shocked"] },
+              { speaker: "Sinta", text: "Da-dari mana kamu tahu?!", characters: ["sinta-panicked"] },
+              { speaker: "Dina", text: "Hahaha! Ketauan kan! Semua anak kelas kita udah tahu kalian deket.", characters: ["sinta-defeated"] },
+              { speaker: "Sinta", text: "A-apa?!", characters: ["sinta-very-red"] },
+              { speaker: "Dina", text: "Tapi serius deh, Sinta. Kamu suka sama dia?", characters: ["sinta-thoughtful"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-contemplating"] },
+              { speaker: "Sinta", text: "Aku... nggak tahu, Din.", characters: ["sinta-honest"] },
+              { speaker: "Sinta", text: "Rasanya seneng kalau deket dia. Deg-degan juga. Tapi... ini bukan sekedar seneng biasa.", characters: ["sinta-vulnerable"] },
+              { speaker: "Dina", text: "Sinta... itu namanya suka, tau.", characters: ["sinta-realization"] },
+              { speaker: "Sinta", text: "Tapi... dia kan adik kelas. Tahun depan aku lulus.", characters: ["sinta-worried"] },
+              { speaker: "Dina", text: "Terus kenapa? Cinta nggak kenal senior-junior, Sinta.", characters: ["sinta-hopeful"] },
+              { speaker: "Sinta", text: "Cinta...?", characters: ["sinta-touched"] },
+              { speaker: "Narasi", text: "Kata itu terasa begitu berat, namun juga begitu tepat untuk menggambarkan apa yang Sinta rasakan.", characters: ["sinta-heartfelt"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 5: Cemburu
+      {
+        chapter: 5,
+        title: "Rasa yang Menggelitik Hati",
+        subtitle: "Ketika melihatmu dengan orang lain...",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Beberapa hari kemudian, di koridor sekolah...", characters: [] },
+              { speaker: "Narasi", text: "Sinta berjalan menuju kelasnya saat melihat pemandangan yang membuatnya berhenti.", characters: ["sinta-normal"] },
+              { speaker: "Narasi", text: "Rifky sedang tertawa bersama seorang gadis dari kelasnya. Mereka terlihat sangat akrab.", characters: ["sinta-hurt"] },
+              { speaker: "Cewek DKV", text: "Hahaha! Rifky, kamu lucu banget sih!", characters: ["sinta-jealous"] },
+              { speaker: "Rifky", text: "Hehe, masa sih?", characters: ["sinta-painful"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-heartbroken"] },
+              { speaker: "Sinta", text: "(Siapa cewek itu? Mereka akrab sekali...)", characters: ["sinta-jealous-thinking"] },
+              { speaker: "Sinta", text: "(Kenapa... dadaku rasanya sakit?)", characters: ["sinta-clutching-chest"] },
+              { speaker: "Narasi", text: "Tanpa disadari, Sinta berbalik dan berjalan pergi dengan cepat.", characters: ["sinta-walking-away"] },
+              { speaker: "Rifky", text: "Eh? Kak Sinta?", characters: ["rifky-surprised"] },
+              { speaker: "Narasi", text: "Rifky melihat sosok Sinta dari kejauhan. Ada yang aneh dari caranya berjalan.", characters: ["rifky-worried"] },
+              { speaker: "Rifky", text: "Maaf ya, aku duluan!", characters: ["rifky-rushing"] },
+              { speaker: "Cewek DKV", text: "E-eh? Rifky?!", characters: ["rifky-leaving"] }
+            ]
+          },
+          {
+            background: "rooftop",
+            dialogs: [
+              { speaker: "Narasi", text: "Rifky menemukan Sinta di atap sekolah, tempat favorit mereka.", characters: ["sinta-crying-silently"] },
+              { speaker: "Narasi", text: "Sinta berdiri membelakangi pintu, menatap langit dengan sorot mata yang sendu.", characters: ["sinta-melancholy"] },
+              { speaker: "Rifky", text: "Kak Sinta?", characters: ["rifky-concerned"] },
+              { speaker: "Sinta", text: "Ah... Rifky.", characters: ["sinta-trying-to-smile"] },
+              { speaker: "Rifky", text: "Kakak kenapa? Kok pergi tiba-tiba tadi?", characters: ["rifky-worried"] },
+              { speaker: "Sinta", text: "Nggak kenapa-kenapa kok. Cuma... mau sendiri aja.", characters: ["sinta-avoiding"] },
+              { speaker: "Rifky", text: "Bohong.", characters: ["rifky-serious"] },
+              { speaker: "Sinta", text: "...eh?", characters: ["sinta-caught"] },
+              { speaker: "Rifky", text: "Aku tahu kalau Kak Sinta lagi sedih. Mata kakak bilang segalanya.", characters: ["rifky-gentle"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-vulnerable"] },
+              { speaker: "Sinta", text: "Rifky... cewek tadi itu siapa?", characters: ["sinta-asking"] },
+              { speaker: "Rifky", text: "Cewek tadi? Oh, itu Rina. Teman satu kelompok tugas.", characters: ["rifky-confused"] },
+              { speaker: "Sinta", text: "Kalian... terlihat akrab.", characters: ["sinta-jealous-but-hiding"] },
+              { speaker: "Rifky", text: "Hmm? Biasa aja kok. Kenapa Kak Sinta nanya?", characters: ["rifky-innocent"] },
+              { speaker: "Sinta", text: "Nggak... nggak ada apa-apa.", characters: ["sinta-deflecting"] },
+              { speaker: "Narasi", text: "Rifky menatap Sinta dengan seksama. Perlahan, ia mulai mengerti.", characters: ["rifky-realizing"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-soft"] },
+              { speaker: "Rifky", text: "Kakak cemburu ya?", characters: ["rifky-teasing-gently"] },
+              { speaker: "Sinta", text: "A-APA?! NGGAK KOK!", characters: ["sinta-very-flustered"] },
+              { speaker: "Rifky", text: "Hehe, wajah kakak merah banget tuh.", characters: ["rifky-amused"] },
+              { speaker: "Sinta", text: "I-itu karena angin! Bukan karena cemburu!", characters: ["sinta-denial"] },
+              { speaker: "Rifky", text: "Hmm... kalau gitu, kakak nggak akan keberatan dong kalau aku jalan sama Rina?", characters: ["rifky-testing"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-hurt-again"] },
+              { speaker: "Sinta", text: "Terserah kamu.", characters: ["sinta-cold"] },
+              { speaker: "Rifky", text: "Bohong. Wajah kakak bilang sebaliknya.", characters: ["rifky-gentle-smile"] },
+              { speaker: "Sinta", text: "Rifky...!", characters: ["sinta-frustrated"] },
+              { speaker: "Narasi", text: "Rifky tersenyum lembut dan berjalan mendekati Sinta.", characters: ["rifky-approaching"] },
+              { speaker: "Rifky", text: "Kak Sinta... aku mau jujur.", characters: ["rifky-sincere"] },
+              { speaker: "Sinta", text: "...apa?", characters: ["sinta-nervous"] },
+              { speaker: "Rifky", text: "Di mataku, nggak ada cewek lain selain kakak.", characters: ["rifky-confession-hint"] },
+              { speaker: "Sinta", text: "...!", characters: ["sinta-heart-skip"] },
+              { speaker: "Rifky", text: "Rina cuma teman. Tapi Kak Sinta... kakak spesial.", characters: ["rifky-meaningful"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-touched-deeply"] },
+              { speaker: "Narasi", text: "Keheningan menyelimuti atap sekolah. Hanya suara angin dan detak jantung mereka yang terdengar.", characters: ["rifky-and-sinta-moment"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 6: Hujan
+      {
+        chapter: 6,
+        title: "Di Bawah Payung Berdua",
+        subtitle: "Hujan yang menyatukan kita...",
+        scenes: [
+          {
+            background: "rain",
+            dialogs: [
+              { speaker: "Narasi", text: "Sore hari, hujan turun dengan deras. Sinta terjebak di gerbang sekolah tanpa payung.", characters: ["sinta-worried"] },
+              { speaker: "Sinta", text: "Aduh... aku lupa bawa payung. Gimana pulangnya?", characters: ["sinta-distressed"] },
+              { speaker: "Narasi", text: "Sinta menatap langit yang kelabu, berharap hujan segera reda.", characters: ["sinta-hopeless"] },
+              { speaker: "Rifky", text: "Kak Sinta?", characters: ["rifky-surprised"] },
+              { speaker: "Sinta", text: "Rifky! Kamu belum pulang?", characters: ["sinta-surprised"] },
+              { speaker: "Rifky", text: "Baru mau pulang. Kakak kehujanan?", characters: ["rifky-concerned"] },
+              { speaker: "Sinta", text: "Iya... lupa bawa payung.", characters: ["sinta-embarrassed"] },
+              { speaker: "Rifky", text: "Kebetulan aku bawa. Mau pulang bareng?", characters: ["rifky-offering"] },
+              { speaker: "Sinta", text: "E-eh? Nggak merepotkan?", characters: ["sinta-hesitant"] },
+              { speaker: "Rifky", text: "Nggak lah! Ayo, payungnya cukup kok untuk berdua.", characters: ["rifky-reassuring"] },
+              { speaker: "Narasi", text: "Rifky membuka payungnya dan mendekat ke Sinta. Keduanya berjalan berdampingan di bawah payung.", characters: ["rifky-sinta-umbrella"] },
+              { speaker: "Sinta", text: "(Dekat banget... jantungku deg-degan.)", characters: ["sinta-blushing-hard"] },
+              { speaker: "Rifky", text: "(Harum rambutnya... manis banget.)", characters: ["rifky-inhaling-secretly"] },
+              { speaker: "Narasi", text: "Mereka berjalan dalam keheningan yang nyaman. Sesekali bahu mereka bersentuhan.", characters: ["rifky-sinta-walking"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-breaking-silence"] },
+              { speaker: "Sinta", text: "Ya?", characters: ["sinta-responding"] },
+              { speaker: "Rifky", text: "Aku seneng bisa kayak gini sama kakak.", characters: ["rifky-honest"] },
+              { speaker: "Sinta", text: "...aku juga.", characters: ["sinta-admitting"] },
+              { speaker: "Rifky", text: "Benarkah?", characters: ["rifky-hopeful"] },
+              { speaker: "Sinta", text: "Hmm. Bersamamu selalu terasa... nyaman.", characters: ["sinta-sincere"] },
+              { speaker: "Narasi", text: "Rifky tersenyum lebar. Hujan yang dingin terasa hangat di saat itu.", characters: ["rifky-happy"] },
+              { speaker: "Narasi", text: "Tiba-tiba, sebuah mobil melintas dan mencipratkan air ke arah mereka!", characters: ["sinta-surprised"] },
+              { speaker: "Rifky", text: "Awas!", characters: ["rifky-protecting"] },
+              { speaker: "Narasi", text: "Dengan cepat, Rifky menarik Sinta ke pelukannya dan melindunginya dari cipratan air.", characters: ["rifky-hugging-sinta"] },
+              { speaker: "Sinta", text: "...!", characters: ["sinta-in-shock"] },
+              { speaker: "Narasi", text: "Keduanya membeku. Sinta bisa merasakan detak jantung Rifky yang berdetak kencang.", characters: ["sinta-listening-heartbeat"] },
+              { speaker: "Rifky", text: "Ka-kakak nggak apa-apa?", characters: ["rifky-checking"] },
+              { speaker: "Sinta", text: "I-iya... terima kasih.", characters: ["sinta-grateful"] },
+              { speaker: "Narasi", text: "Keduanya masih dalam posisi berpelukan. Tidak ada yang mau melepaskan duluan.", characters: ["still-hugging"] },
+              { speaker: "Rifky", text: "...", characters: ["rifky-quiet"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-quiet"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-whisper"] },
+              { speaker: "Sinta", text: "Ya?", characters: ["sinta-whisper"] },
+              { speaker: "Rifky", text: "Boleh... aku peluk lebih lama?", characters: ["rifky-requesting"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-heart-racing"] },
+              { speaker: "Sinta", text: "Boleh.", characters: ["sinta-allowing"] },
+              { speaker: "Narasi", text: "Di bawah hujan yang deras, di bawah payung berdua, hati mereka semakin dekat.", characters: ["romantic-moment"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 7-20 akan ditambahkan dengan pola yang sama...
+      // Untuk menghemat space, saya akan menambahkan chapter penting
+      
+      // CHAPTER 7: Ulang Tahun
+      {
+        chapter: 7,
+        title: "Kado Spesial Untukmu",
+        subtitle: "Di hari istimewamu, aku ingin memberikan yang terbaik...",
+        scenes: [
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "15 Oktober. Hari ulang tahun Sinta.", characters: [] },
+              { speaker: "Narasi", text: "Rifky sudah mempersiapkan sesuatu yang spesial sejak seminggu lalu.", characters: ["rifky-preparing"] },
+              { speaker: "Rifky", text: "Semoga dia suka...", characters: ["rifky-nervous"] },
+              { speaker: "Narasi", text: "Dengan hati-hati, Rifky mengeluarkan sebuah kanvas dari tasnya. Di atasnya, terlukis wajah Sinta dengan sangat detail dan indah.", characters: ["rifky-proud"] },
+              { speaker: "Rifky", text: "Ini hasil kerja kerasku selama seminggu. Aku harap... bisa mewakili perasaanku.", characters: ["rifky-hopeful"] }
+            ]
+          },
+          {
+            background: "sunset",
+            dialogs: [
+              { speaker: "Narasi", text: "Sore hari, di atap sekolah. Tempat spesial mereka.", characters: [] },
+              { speaker: "Sinta", text: "Rifky? Kenapa minta ketemu di sini?", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Kak Sinta... selamat ulang tahun!", characters: ["rifky-excited"] },
+              { speaker: "Sinta", text: "Eh? Kamu ingat?", characters: ["sinta-surprised"] },
+              { speaker: "Rifky", text: "Tentu saja! Mana mungkin aku lupa hari spesial kakak.", characters: ["rifky-smile"] },
+              { speaker: "Rifky", text: "Ini... buat kakak.", characters: ["rifky-giving-gift"] },
+              { speaker: "Narasi", text: "Rifky menyerahkan kanvas yang dibungkus rapi.", characters: ["sinta-receiving"] },
+              { speaker: "Sinta", text: "Apa ini?", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Buka aja.", characters: ["rifky-anticipating"] },
+              { speaker: "Narasi", text: "Sinta membuka bungkusan itu perlahan. Matanya membulat saat melihat isinya.", characters: ["sinta-shocked-happy"] },
+              { speaker: "Sinta", text: "I-ini...!", characters: ["sinta-overwhelmed"] },
+              { speaker: "Rifky", text: "Aku menggambar kakak. Maaf kalau kurang mirip...", characters: ["rifky-humble"] },
+              { speaker: "Sinta", text: "Kurang mirip apanya?! Ini... ini indah banget, Rifky!", characters: ["sinta-crying-happy"] },
+              { speaker: "Rifky", text: "Kakak... menangis?", characters: ["rifky-panicked"] },
+              { speaker: "Sinta", text: "Ini air mata bahagia, bodoh.", characters: ["sinta-laughing-crying"] },
+              { speaker: "Narasi", text: "Sinta memeluk kanvas itu erat-erat, seakan itu adalah harta paling berharga di dunia.", characters: ["sinta-treasuring"] },
+              { speaker: "Sinta", text: "Terima kasih, Rifky. Ini... kado ulang tahun terbaik yang pernah kuterima.", characters: ["sinta-grateful"] },
+              { speaker: "Rifky", text: "Sama-sama, Kak Sinta. Aku seneng kalau kakak suka.", characters: ["rifky-relieved-happy"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-looking-at-rifky"] },
+              { speaker: "Rifky", text: "Ya?", characters: ["rifky-responding"] },
+              { speaker: "Sinta", text: "Boleh aku... peluk kamu?", characters: ["sinta-asking-hug"] },
+              { speaker: "Rifky", text: "...!", characters: ["rifky-surprised"] },
+              { speaker: "Rifky", text: "Te-tentu saja!", characters: ["rifky-flustered-happy"] },
+              { speaker: "Narasi", text: "Di bawah langit senja yang berwarna jingga, keduanya berpelukan erat.", characters: ["hugging-sunset"] },
+              { speaker: "Narasi", text: "Tidak ada kata-kata yang terucap, tapi hati mereka saling berbicara.", characters: ["hearts-connecting"] },
+              { speaker: "Sinta", text: "(Terima kasih sudah hadir dalam hidupku, Rifky.)", characters: ["sinta-grateful-inner"] },
+              { speaker: "Rifky", text: "(Kak Sinta... aku sayang banget sama kakak.)", characters: ["rifky-loving-inner"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 8: Konflik
+      {
+        chapter: 8,
+        title: "Badai yang Datang",
+        subtitle: "Ketika cobaan menguji perasaan kita...",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Gosip tentang kedekatan Rifky dan Sinta semakin menyebar di sekolah.", characters: [] },
+              { speaker: "Narasi", text: "Tidak semua orang senang melihat hubungan mereka...", characters: [] },
+              { speaker: "Senior 1", text: "Eh, kamu tahu? Si Sinta ternyata jalan sama anak kelas 11.", characters: [] },
+              { speaker: "Senior 2", text: "Serius? Yang anak DKV itu?", characters: [] },
+              { speaker: "Senior 1", text: "Iya. Padahal banyak cowok keren di angkatan kita yang naksir dia.", characters: [] },
+              { speaker: "Senior 2", text: "Hmm... kasihan ya. Anak populer kayak Sinta malah pilih adik kelas.", characters: [] },
+              { speaker: "Narasi", text: "Tanpa mereka sadari, Sinta mendengar pembicaraan itu.", characters: ["sinta-hurt"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-walking-away-sad"] },
+              { speaker: "Narasi", text: "Desas-desus itu tidak berhenti di situ. Bahkan sampai ke telinga orang tua Sinta.", characters: ["sinta-worried"] }
+            ]
+          },
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "Malam hari, di rumah Sinta...", characters: [] },
+              { speaker: "Ibu Sinta", text: "Sinta, Mama dengar kamu dekat dengan seorang cowok?", characters: ["sinta-nervous"] },
+              { speaker: "Sinta", text: "I-iya, Ma. Kenapa?", characters: ["sinta-explaining"] },
+              { speaker: "Ibu Sinta", text: "Kamu kan kelas 12. Seharusnya fokus belajar untuk SNMPTN.", characters: ["sinta-listening"] },
+              { speaker: "Sinta", text: "Tapi Ma, aku tetap belajar kok. Nilaiku nggak turun.", characters: ["sinta-defending"] },
+              { speaker: "Ayah Sinta", text: "Bukan masalah nilai, Sinta. Kamu nggak boleh pacaran dulu.", characters: ["sinta-shocked"] },
+              { speaker: "Sinta", text: "Tapi Pa...!", characters: ["sinta-protesting"] },
+              { speaker: "Ayah Sinta", text: "Tidak ada tapi-tapian. Fokus dulu ke kuliah. Urusan cinta bisa nanti.", characters: ["sinta-crying"] },
+              { speaker: "Narasi", text: "Malam itu, Sinta menangis di kamarnya. Hatinya terasa terkoyak.", characters: ["sinta-sobbing"] },
+              { speaker: "Sinta", text: "Rifky... maafkan aku...", characters: ["sinta-apologizing-alone"] }
+            ]
+          },
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Keesokan harinya, di sekolah...", characters: [] },
+              { speaker: "Narasi", text: "Sinta menghindari Rifky seharian. Setiap kali Rifky mendekati, Sinta pergi.", characters: ["rifky-confused"] },
+              { speaker: "Rifky", text: "Kak Sinta!", characters: ["rifky-calling"] },
+              { speaker: "Narasi", text: "Sinta berhenti tapi tidak berbalik.", characters: ["sinta-back-turned"] },
+              { speaker: "Rifky", text: "Kakak kenapa sih? Kok dari tadi menghindari aku?", characters: ["rifky-hurt"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-silent"] },
+              { speaker: "Sinta", text: "Rifky... kita nggak bisa ketemu lagi.", characters: ["sinta-cold-outside"] },
+              { speaker: "Rifky", text: "...apa?", characters: ["rifky-shocked"] },
+              { speaker: "Sinta", text: "Orang tuaku... mereka nggak setuju.", characters: ["sinta-explaining-painful"] },
+              { speaker: "Rifky", text: "Tapi... kita kan bukan pacaran. Kita cuma...", characters: ["rifky-desperate"] },
+              { speaker: "Sinta", text: "Justru itu, Rifky. Kita memang bukan apa-apa.", characters: ["sinta-lying"] },
+              { speaker: "Rifky", text: "...!", characters: ["rifky-heartbroken"] },
+              { speaker: "Sinta", text: "Lupakan aku. Fokus ke sekolahmu.", characters: ["sinta-walking-away"] },
+              { speaker: "Narasi", text: "Sinta berjalan pergi, meninggalkan Rifky yang membeku.", characters: ["rifky-frozen"] },
+              { speaker: "Narasi", text: "Tapi Rifky tidak melihat... air mata yang jatuh dari mata Sinta.", characters: ["sinta-crying-walking"] },
+              { speaker: "Rifky", text: "Kak Sinta... kenapa...", characters: ["rifky-broken"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 9: Perjuangan
+      {
+        chapter: 9,
+        title: "Aku Tidak Akan Menyerah",
+        subtitle: "Karena cinta yang tulus tak akan mudah pudar...",
+        scenes: [
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "Seminggu berlalu sejak perpisahan itu. Rifky tidak menyerah.", characters: ["rifky-determined"] },
+              { speaker: "Rifky", text: "Aku tahu Kak Sinta berbohong. Matanya tidak bisa berbohong.", characters: ["rifky-thinking"] },
+              { speaker: "Rifky", text: "Aku harus melakukan sesuatu.", characters: ["rifky-planning"] },
+              { speaker: "Narasi", text: "Rifky mulai membuat rencana. Ia akan membuktikan bahwa perasaannya tulus.", characters: ["rifky-working-hard"] },
+              { speaker: "Rifky", text: "Kalau kata-kata tidak cukup... maka aku akan buktikan dengan tindakan.", characters: ["rifky-resolute"] }
+            ]
+          },
+          {
+            background: "classroom",
+            dialogs: [
+              { speaker: "Narasi", text: "Rifky mulai belajar lebih giat. Nilainya meningkat drastis.", characters: ["rifky-studying"] },
+              { speaker: "Guru", text: "Rifky, nilai ujianmu sangat bagus. Ada apa? Biasanya kamu biasa saja.", characters: ["rifky-proud"] },
+              { speaker: "Rifky", text: "Saya termotivasi, Bu. Ada seseorang yang ingin saya buktikan.", characters: ["rifky-sincere"] },
+              { speaker: "Narasi", text: "Bukan hanya akademis, Rifky juga aktif dalam kegiatan sekolah. Ia memenangkan beberapa kompetisi desain.", characters: ["rifky-achieving"] },
+              { speaker: "Rifky", text: "(Kak Sinta... lihat aku. Aku sedang berusaha menjadi lebih baik... untukmu.)", characters: ["rifky-hoping"] }
+            ]
+          },
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Sinta tidak bisa tidak memperhatikan perubahan Rifky.", characters: ["sinta-watching"] },
+              { speaker: "Dina", text: "Sinta, kamu lihat? Si Rifky juara 1 lomba poster tingkat provinsi!", characters: ["sinta-surprised"] },
+              { speaker: "Sinta", text: "...benarkah?", characters: ["sinta-proud-secretly"] },
+              { speaker: "Dina", text: "Iya! Keren banget. Padahal dia kan baru kelas 11.", characters: ["sinta-smiling-softly"] },
+              { speaker: "Sinta", text: "(Rifky... kamu memang hebat.)", characters: ["sinta-admiring"] },
+              { speaker: "Narasi", text: "Meskipun tidak bisa bersama, Sinta selalu mengawasi Rifky dari jauh.", characters: ["sinta-watching-from-afar"] },
+              { speaker: "Sinta", text: "(Aku kangen...)", characters: ["sinta-missing-rifky"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 10: Pernyataan Cinta
+      {
+        chapter: 10,
+        title: "Kata yang Tak Terucap",
+        subtitle: "Akhirnya, aku berani mengatakannya...",
+        scenes: [
+          {
+            background: "sunset",
+            dialogs: [
+              { speaker: "Narasi", text: "Dua bulan setelah perpisahan itu. Rifky telah berubah menjadi siswa yang lebih matang dan percaya diri.", characters: ["rifky-confident"] },
+              { speaker: "Narasi", text: "Hari ini, ia akan melakukan sesuatu yang sudah lama ia rencanakan.", characters: ["rifky-resolute"] },
+              { speaker: "Rifky", text: "Kak Sinta, bisa bicara sebentar?", characters: ["rifky-serious"] },
+              { speaker: "Narasi", text: "Sinta terkejut. Ini pertama kalinya Rifky mengajaknya bicara setelah sekian lama.", characters: ["sinta-surprised"] },
+              { speaker: "Sinta", text: "Rifky... kita kan sudah—", characters: ["sinta-hesitant"] },
+              { speaker: "Rifky", text: "Sebentar saja. Kumohon.", characters: ["rifky-pleading"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-considering"] },
+              { speaker: "Sinta", text: "Baiklah.", characters: ["sinta-agreeing"] }
+            ]
+          },
+          {
+            background: "rooftop",
+            dialogs: [
+              { speaker: "Narasi", text: "Di atap sekolah, tempat di mana semua kenangan mereka tersimpan.", characters: ["sunset-rooftop"] },
+              { speaker: "Rifky", text: "Kak Sinta... aku tahu kakak menjauhiku karena orang tua.", characters: ["rifky-understanding"] },
+              { speaker: "Sinta", text: "...kamu tahu?", characters: ["sinta-surprised"] },
+              { speaker: "Rifky", text: "Aku juga tahu kakak berbohong waktu bilang kita 'bukan apa-apa'.", characters: ["rifky-gentle"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-caught"] },
+              { speaker: "Rifky", text: "Dua bulan ini, aku sudah berpikir banyak.", characters: ["rifky-reflecting"] },
+              { speaker: "Rifky", text: "Aku sadar... perasaanku bukan sekedar suka biasa.", characters: ["rifky-serious"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-listening-intently"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-stepping-closer"] },
+              { speaker: "Rifky", text: "Aku mencintaimu.", characters: ["rifky-confession"] },
+              { speaker: "Sinta", text: "...!", characters: ["sinta-shocked-touched"] },
+              { speaker: "Rifky", text: "Aku tahu mungkin ini tidak akan mudah. Orang tuamu tidak setuju, kita beda angkatan, kakak akan kuliah...", characters: ["rifky-acknowledging"] },
+              { speaker: "Rifky", text: "Tapi aku tidak peduli semua itu.", characters: ["rifky-determined"] },
+              { speaker: "Rifky", text: "Yang aku pedulikan cuma satu: perasaanku pada kakak itu nyata.", characters: ["rifky-sincere"] },
+              { speaker: "Sinta", text: "Rifky... aku...", characters: ["sinta-tearful"] },
+              { speaker: "Rifky", text: "Kakak tidak perlu menjawab sekarang. Aku cuma ingin kakak tahu...", characters: ["rifky-gentle"] },
+              { speaker: "Rifky", text: "...bahwa akan selalu ada orang yang mencintaimu dengan tulus.", characters: ["rifky-loving"] },
+              { speaker: "Narasi", text: "Air mata mengalir dari mata Sinta. Bukan air mata kesedihan, tapi air mata bahagia yang sudah lama ia tahan.", characters: ["sinta-crying-happy"] },
+              { speaker: "Sinta", text: "Rifky... bodoh.", characters: ["sinta-laughing-crying"] },
+              { speaker: "Rifky", text: "...eh?", characters: ["rifky-confused"] },
+              { speaker: "Sinta", text: "Kamu pikir aku menjauhimu karena aku tidak menyukaimu?", characters: ["sinta-explaining"] },
+              { speaker: "Rifky", text: "...", characters: ["rifky-waiting"] },
+              { speaker: "Sinta", text: "Aku menjauhimu justru karena aku... terlalu menyukaimu.", characters: ["sinta-confession"] },
+              { speaker: "Rifky", text: "...!", characters: ["rifky-surprised-happy"] },
+              { speaker: "Sinta", text: "Aku takut. Takut kalau terus dekat, aku akan semakin jatuh cinta. Dan kalau itu terjadi...", characters: ["sinta-vulnerable"] },
+              { speaker: "Sinta", text: "...aku tidak akan sanggup melepaskanmu.", characters: ["sinta-tearful-honest"] },
+              { speaker: "Rifky", text: "Kalau begitu... jangan lepaskan aku.", characters: ["rifky-bold"] },
+              { speaker: "Sinta", text: "...!", characters: ["sinta-heart-racing"] },
+              { speaker: "Rifky", text: "Biar aku yang urus segalanya. Orang tua kakak, jarak, waktu... semuanya.", characters: ["rifky-promising"] },
+              { speaker: "Rifky", text: "Kakak cukup percaya padaku.", characters: ["rifky-sincere-eyes"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-touched"] },
+              { speaker: "Sinta", text: "Aku percaya padamu.", characters: ["sinta-trusting"] },
+              { speaker: "Narasi", text: "Senja itu, di atap sekolah mereka, dua hati akhirnya menyatu.", characters: ["romantic-sunset"] },
+              { speaker: "Narasi", text: "Rifky menggenggam tangan Sinta dengan lembut. Dan Sinta tidak melepaskannya.", characters: ["holding-hands"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-soft-voice"] },
+              { speaker: "Sinta", text: "Ya?", characters: ["sinta-soft-voice"] },
+              { speaker: "Rifky", text: "Aku sayang kakak.", characters: ["rifky-loving-look"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-blushing-smiling"] },
+              { speaker: "Sinta", text: "Aku juga sayang kamu, Rifky.", characters: ["sinta-confession-full"] },
+              { speaker: "Narasi", text: "Di bawah langit senja yang memerah, dua insan itu berpelukan erat, seolah tidak ingin melepaskan satu sama lain selamanya.", characters: ["final-embrace"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 11-15: Perjalanan Bersama
+      {
+        chapter: 11,
+        title: "Langkah Pertama",
+        subtitle: "Membangun kepercayaan dengan keluarga...",
+        scenes: [
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "Setelah pernyataan cinta itu, Rifky dan Sinta resmi menjadi sepasang kekasih.", characters: ["rifky-sinta-couple"] },
+              { speaker: "Narasi", text: "Namun tantangan sesungguhnya baru dimulai. Rifky harus membuktikan diri di hadapan orang tua Sinta.", characters: ["rifky-nervous"] },
+              { speaker: "Rifky", text: "Kak Sinta, aku mau bertemu orang tua kakak.", characters: ["rifky-determined"] },
+              { speaker: "Sinta", text: "Apa?! Kamu yakin?", characters: ["sinta-worried"] },
+              { speaker: "Rifky", text: "Yakin. Aku tidak mau hubungan kita sembunyi-sembunyi.", characters: ["rifky-sincere"] },
+              { speaker: "Sinta", text: "Tapi... Papa bisa marah besar.", characters: ["sinta-scared"] },
+              { speaker: "Rifky", text: "Biarin. Yang penting aku jujur.", characters: ["rifky-brave"] },
+              { speaker: "Sinta", text: "(Rifky... kamu memang berbeda dari yang lain.)", characters: ["sinta-admiring"] }
+            ]
+          },
+          {
+            background: "classroom",
+            dialogs: [
+              { speaker: "Narasi", text: "Minggu berikutnya, di rumah Sinta...", characters: [] },
+              { speaker: "Rifky", text: "Selamat sore, Om, Tante. Saya Rifky Pratama.", characters: ["rifky-polite"] },
+              { speaker: "Ayah Sinta", text: "Oh, jadi kamu yang dekatan sama Sinta?", characters: ["rifky-nervous"] },
+              { speaker: "Rifky", text: "Iya, Om. Saya datang untuk memperkenalkan diri dengan jujur.", characters: ["rifky-honest"] },
+              { speaker: "Ibu Sinta", text: "Hmm, berani juga kamu.", characters: ["rifky-facing-parents"] },
+              { speaker: "Rifky", text: "Saya tahu Om dan Tante khawatir soal pendidikan Kak Sinta.", characters: ["rifky-understanding"] },
+              { speaker: "Rifky", text: "Saya berjanji, saya tidak akan mengganggu fokus belajar Kak Sinta.", characters: ["rifky-promising"] },
+              { speaker: "Rifky", text: "Malah, saya ingin mendukung dia mencapai impiannya.", characters: ["rifky-supportive"] },
+              { speaker: "Ayah Sinta", text: "Bagaimana caramu mendukung kalau kamu sendiri masih sekolah?", characters: ["rifky-challenged"] },
+              { speaker: "Rifky", text: "Dengan menjadi contoh, Om. Saya juga berprestasi di sekolah.", characters: ["rifky-confident"] },
+              { speaker: "Narasi", text: "Rifky menunjukkan sertifikat dan piagam yang ia kumpulkan.", characters: ["showing-achievements"] },
+              { speaker: "Ibu Sinta", text: "Wah, lumayan juga prestasi kamu.", characters: ["parents-impressed"] },
+              { speaker: "Ayah Sinta", text: "Hmm... tapi ini belum cukup untuk membuktikan niatmu.", characters: ["father-testing"] },
+              { speaker: "Rifky", text: "Saya mengerti, Om. Biarkan saya membuktikannya dengan waktu.", characters: ["rifky-patient"] },
+              { speaker: "Narasi", text: "Malam itu, meskipun orang tua Sinta belum sepenuhnya setuju, mereka mulai melihat Rifky dengan cara berbeda.", characters: ["progress"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 12-14: Perkembangan hubungan
+      {
+        chapter: 12,
+        title: "Hari-Hari Manis",
+        subtitle: "Setiap momen bersamamu adalah kenangan berharga...",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Hubungan Rifky dan Sinta semakin harmonis. Mereka belajar saling mendukung.", characters: ["happy-couple"] },
+              { speaker: "Rifky", text: "Kak Sinta, ini catatan rumus yang kurangkum. Semoga membantu.", characters: ["rifky-caring"] },
+              { speaker: "Sinta", text: "Astaga, Rifky! Kamu nggak perlu repot-repot...", characters: ["sinta-touched"] },
+              { speaker: "Rifky", text: "Nggak repot kok. Aku seneng bisa bantu kakak.", characters: ["rifky-happy"] },
+              { speaker: "Sinta", text: "Hmm, kalau gitu... aku juga mau bantu kamu!", characters: ["sinta-excited"] },
+              { speaker: "Rifky", text: "Bantu apa?", characters: ["rifky-curious"] },
+              { speaker: "Sinta", text: "Aku akan jadi model untuk latihan menggambar!", characters: ["sinta-offering"] },
+              { speaker: "Rifky", text: "...!", characters: ["rifky-blushing"] },
+              { speaker: "Rifky", text: "Be-benarkah?!", characters: ["rifky-excited"] },
+              { speaker: "Sinta", text: "Hehe, iya. Tapi jangan gambar yang aneh-aneh ya!", characters: ["sinta-playful"] }
+            ]
+          },
+          {
+            background: "sunset",
+            dialogs: [
+              { speaker: "Narasi", text: "Sore hari, Rifky menggambar Sinta di taman sekolah.", characters: ["drawing-session"] },
+              { speaker: "Rifky", text: "Kak Sinta, jangan gerak dulu ya.", characters: ["rifky-concentrating"] },
+              { speaker: "Sinta", text: "Iya, iya... tapi hidungku gatel nih.", characters: ["sinta-restless"] },
+              { speaker: "Rifky", text: "Sebentar lagi selesai...", characters: ["rifky-drawing"] },
+              { speaker: "Narasi", text: "Sinta diam-diam mengamati Rifky yang serius menggambar. Wajahnya terlihat sangat fokus dan tampan.", characters: ["sinta-admiring"] },
+              { speaker: "Sinta", text: "(Dia memang berbakat... dan aku bangga padanya.)", characters: ["sinta-proud"] },
+              { speaker: "Rifky", text: "Selesai!", characters: ["rifky-proud"] },
+              { speaker: "Sinta", text: "Wah, coba lihat!", characters: ["sinta-eager"] },
+              { speaker: "Narasi", text: "Sinta melihat gambar itu dan terdiam.", characters: ["sinta-speechless"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-emotional"] },
+              { speaker: "Rifky", text: "Kenapa? Jelek ya?", characters: ["rifky-worried"] },
+              { speaker: "Sinta", text: "Nggak... ini indah banget.", characters: ["sinta-tearful"] },
+              { speaker: "Sinta", text: "Aku nggak pernah merasa secantik ini sebelumnya.", characters: ["sinta-touched-deeply"] },
+              { speaker: "Rifky", text: "Kakak memang cantik kok. Aku cuma menggambar apa yang kulihat.", characters: ["rifky-honest"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-blushing-hard"] },
+              { speaker: "Sinta", text: "Rifky... makasih ya.", characters: ["sinta-grateful"] },
+              { speaker: "Rifky", text: "Sama-sama, sayangku.", characters: ["rifky-sweet"] },
+              { speaker: "Sinta", text: "!!", characters: ["sinta-super-blushing"] },
+              { speaker: "Sinta", text: "K-kamu baru panggil aku apa?!", characters: ["sinta-flustered"] },
+              { speaker: "Rifky", text: "Hehe, sayangku. Memang kenapa?", characters: ["rifky-teasing"] },
+              { speaker: "Sinta", text: "U-uuh...!", characters: ["sinta-embarrassed-happy"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 13: Ujian dan Dukungan
+      {
+        chapter: 13,
+        title: "Bersama Menghadapi Tantangan",
+        subtitle: "Aku akan selalu ada untukmu...",
+        scenes: [
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "Menjelang ujian akhir, Sinta semakin sibuk dan stres.", characters: ["sinta-stressed"] },
+              { speaker: "Sinta", text: "Aaaargh! Kenapa rumus ini susah banget sih!", characters: ["sinta-frustrated"] },
+              { speaker: "Narasi", text: "Ponselnya berbunyi. Pesan dari Rifky.", characters: ["phone-notification"] },
+              { speaker: "Rifky (chat)", text: "Kak, lagi belajar ya? Semangat! Aku tahu kakak pasti bisa 💪", characters: ["sinta-reading-message"] },
+              { speaker: "Sinta", text: "(Rifky...)", characters: ["sinta-smiling"] },
+              { speaker: "Rifky (chat)", text: "Oh iya, aku buatkan rangkuman fisika yang kakak sering salah. Semoga membantu!", characters: ["sinta-touched"] },
+              { speaker: "Narasi", text: "Ada file PDF yang dikirim Rifky. Lengkap dengan ilustrasi yang mudah dipahami.", characters: ["sinta-surprised"] },
+              { speaker: "Sinta", text: "Dia... sampai sebegitunya untuk aku?", characters: ["sinta-overwhelmed"] },
+              { speaker: "Sinta (chat)", text: "Rifky... makasih banyak ya. Kamu terbaik! 😭❤️", characters: ["sinta-replying"] },
+              { speaker: "Rifky (chat)", text: "Apapun untuk kekasihku~ Sekarang istirahat dulu ya, jangan begadang! Besok ujian!", characters: ["sinta-blushing"] },
+              { speaker: "Sinta", text: "(Aku beruntung sekali memilikimu, Rifky.)", characters: ["sinta-grateful-inner"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 14: Kelulusan
+      {
+        chapter: 14,
+        title: "Saat Perpisahan Mendekat",
+        subtitle: "Bisakah kita tetap bersama?",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Pengumuman kelulusan. Sinta dinyatakan lulus dengan nilai terbaik.", characters: [] },
+              { speaker: "Sinta", text: "Rifky! Aku lulus! Nilaiku masuk 3 besar!", characters: ["sinta-jumping-happy"] },
+              { speaker: "Rifky", text: "Selamat, sayang! Aku bangga banget sama kamu!", characters: ["rifky-hugging"] },
+              { speaker: "Narasi", text: "Rifky memeluk Sinta erat. Ia turut bahagia atas keberhasilan kekasihnya.", characters: ["celebrating"] },
+              { speaker: "Sinta", text: "Ini semua juga berkat dukunganmu, Rifky.", characters: ["sinta-grateful"] },
+              { speaker: "Rifky", text: "Nggak, ini semua kerja keras kakak sendiri. Aku cuma nyemangatin doang.", characters: ["rifky-humble"] },
+              { speaker: "Sinta", text: "Tetap saja... tanpamu, aku nggak yakin bisa melewati semua ini.", characters: ["sinta-honest"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-touched"] },
+              { speaker: "Narasi", text: "Namun di balik kebahagiaan itu, ada sedikit kesedihan. Sinta akan kuliah, dan mereka harus menjalani hubungan jarak jauh.", characters: ["bittersweet"] },
+              { speaker: "Sinta", text: "Rifky... aku diterima di universitas di Jakarta.", characters: ["sinta-nervous"] },
+              { speaker: "Rifky", text: "...Jakarta?", characters: ["rifky-surprised"] },
+              { speaker: "Sinta", text: "Iya. Itu universitas impianku.", characters: ["sinta-explaining"] },
+              { speaker: "Rifky", text: "...", characters: ["rifky-processing"] },
+              { speaker: "Sinta", text: "Maaf, Rifky. Aku tahu ini akan berat untuk kita—", characters: ["sinta-apologetic"] },
+              { speaker: "Rifky", text: "Selamat!", characters: ["rifky-forcing-smile"] },
+              { speaker: "Sinta", text: "Eh?", characters: ["sinta-confused"] },
+              { speaker: "Rifky", text: "Selamat, Kak Sinta! Itu universitas impian kakak kan? Aku turut senang!", characters: ["rifky-supportive"] },
+              { speaker: "Sinta", text: "Tapi... kita akan jauh...", characters: ["sinta-worried"] },
+              { speaker: "Rifky", text: "Jauh secara fisik, tapi hati kita akan selalu dekat.", characters: ["rifky-romantic"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-tearful"] },
+              { speaker: "Rifky", text: "Aku akan menunggu kakak. Seberapapun lama. Aku janji.", characters: ["rifky-promising"] },
+              { speaker: "Narasi", text: "Sinta tidak bisa menahan air matanya lagi. Ia menghambur ke pelukan Rifky.", characters: ["emotional-hug"] },
+              { speaker: "Sinta", text: "Aku sayang kamu, Rifky. Sangat sayang.", characters: ["sinta-crying-love"] },
+              { speaker: "Rifky", text: "Aku juga sayang kakak. Sekarang dan selamanya.", characters: ["rifky-loving"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 15: LDR
+      {
+        chapter: 15,
+        title: "Cinta Tak Terhalang Jarak",
+        subtitle: "Meski jauh, kita tetap terhubung...",
+        scenes: [
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "3 bulan telah berlalu sejak Sinta pindah ke Jakarta untuk kuliah.", characters: [] },
+              { speaker: "Narasi", text: "Hubungan jarak jauh tidak mudah, tapi Rifky dan Sinta terus berusaha.", characters: ["video-calling"] },
+              { speaker: "Rifky (video call)", text: "Kak Sinta! Gimana kuliah hari ini?", characters: ["sinta-on-screen"] },
+              { speaker: "Sinta (video call)", text: "Capek banget, Rifky. Tugasnya numpuk.", characters: ["sinta-tired"] },
+              { speaker: "Rifky", text: "Istirahat yang cukup ya, sayang. Jangan lupa makan.", characters: ["rifky-concerned"] },
+              { speaker: "Sinta", text: "Iya, iya... kamu kayak mamaku aja.", characters: ["sinta-playful"] },
+              { speaker: "Rifky", text: "Hehe, habisnya aku khawatir. Kakak jauh, aku nggak bisa jaga langsung.", characters: ["rifky-caring"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-softening"] },
+              { speaker: "Sinta", text: "Rifky, kamu nggak capek LDR-an sama aku?", characters: ["sinta-insecure"] },
+              { speaker: "Rifky", text: "Capek? Nggak.", characters: ["rifky-honest"] },
+              { speaker: "Sinta", text: "Bohong deh.", characters: ["sinta-doubting"] },
+              { speaker: "Rifky", text: "Beneran. Yang bikin aku capek itu kangen. Tapi itu bukan alasan untuk menyerah.", characters: ["rifky-sincere"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-touched"] },
+              { speaker: "Rifky", text: "Aku akan terus menunggumu, Kak. Sampai kita bisa bersama lagi.", characters: ["rifky-determined"] },
+              { speaker: "Sinta", text: "Rifky... aku nggak sabar ketemu kamu.", characters: ["sinta-missing"] },
+              { speaker: "Rifky", text: "Aku juga, sayang. Sabaran ya... sebentar lagi liburan semester.", characters: ["rifky-hopeful"] },
+              { speaker: "Sinta", text: "Aku hitung hari!", characters: ["sinta-excited"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 16-19: Perkembangan lebih lanjut
+      {
+        chapter: 16,
+        title: "Reuni",
+        subtitle: "Akhirnya kita bertemu lagi...",
+        scenes: [
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Liburan semester tiba. Sinta pulang ke kampung halaman.", characters: [] },
+              { speaker: "Narasi", text: "Di stasiun kereta, Rifky sudah menunggu dengan buket bunga di tangannya.", characters: ["rifky-waiting"] },
+              { speaker: "Rifky", text: "(Deg... sebentar lagi ketemu Kak Sinta. Sudah 4 bulan tidak bertemu langsung.)", characters: ["rifky-nervous"] },
+              { speaker: "Narasi", text: "Kereta tiba. Para penumpang mulai turun.", characters: ["train-arriving"] },
+              { speaker: "Narasi", text: "Dan di sana, Rifky melihatnya. Sinta berjalan dengan senyum lebar.", characters: ["sinta-arriving"] },
+              { speaker: "Sinta", text: "RIFKY!!!", characters: ["sinta-running"] },
+              { speaker: "Rifky", text: "KAK SINTA!!!", characters: ["rifky-opening-arms"] },
+              { speaker: "Narasi", text: "Sinta berlari dan menghambur ke pelukan Rifky. Keduanya berpelukan erat, seakan tidak ingin melepaskan lagi.", characters: ["reunion-hug"] },
+              { speaker: "Sinta", text: "Aku kangen banget...", characters: ["sinta-crying-happy"] },
+              { speaker: "Rifky", text: "Aku juga... sangat kangen.", characters: ["rifky-emotional"] },
+              { speaker: "Narasi", text: "Orang-orang di stasiun menatap mereka dengan senyum. Pemandangan yang menghangatkan hati.", characters: ["sweet-scene"] },
+              { speaker: "Rifky", text: "Ini buat kakak.", characters: ["rifky-giving-flowers"] },
+              { speaker: "Sinta", text: "Bunga! Cantik banget... makasih, Rifky.", characters: ["sinta-receiving-flowers"] },
+              { speaker: "Rifky", text: "Nggak secantik kakak.", characters: ["rifky-flirty"] },
+              { speaker: "Sinta", text: "Uuh... masih aja gombal.", characters: ["sinta-blushing"] },
+              { speaker: "Rifky", text: "Hehe, ayo pulang. Aku udah rencanain banyak hal untuk liburan ini!", characters: ["rifky-excited"] },
+              { speaker: "Sinta", text: "Hmm? Mau bawa aku kemana?", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Rahasia~", characters: ["rifky-mysterious"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 17
+      {
+        chapter: 17,
+        title: "Kenangan Baru",
+        subtitle: "Setiap momen bersamamu sangat berharga...",
+        scenes: [
+          {
+            background: "sunset",
+            dialogs: [
+              { speaker: "Narasi", text: "Rifky membawa Sinta ke pantai. Tempat yang sudah lama ia rencanakan.", characters: ["beach-sunset"] },
+              { speaker: "Sinta", text: "Wah... indah banget!", characters: ["sinta-amazed"] },
+              { speaker: "Rifky", text: "Aku tahu kakak suka pantai. Jadi aku cari waktu yang pas untuk bawa kakak ke sini.", characters: ["rifky-proud"] },
+              { speaker: "Sinta", text: "Rifky... kamu beneran tahu semua yang aku suka ya.", characters: ["sinta-touched"] },
+              { speaker: "Rifky", text: "Tentu. Aku selalu memperhatikan kakak.", characters: ["rifky-sweet"] },
+              { speaker: "Narasi", text: "Keduanya duduk di tepi pantai, menikmati sunset bersama.", characters: ["sunset-together"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-soft"] },
+              { speaker: "Rifky", text: "Ya?", characters: ["rifky-responding"] },
+              { speaker: "Sinta", text: "Aku bersyukur ketemu kamu.", characters: ["sinta-grateful"] },
+              { speaker: "Rifky", text: "Aku juga, Kak. Lebih dari yang bisa kakak bayangkan.", characters: ["rifky-sincere"] },
+              { speaker: "Sinta", text: "Kamu tahu... dulu aku sempat takut memulai hubungan ini.", characters: ["sinta-confessing"] },
+              { speaker: "Rifky", text: "Kenapa?", characters: ["rifky-curious"] },
+              { speaker: "Sinta", text: "Karena kamu adik kelas. Karena takut orang lain bicara. Karena... banyak hal.", characters: ["sinta-vulnerable"] },
+              { speaker: "Sinta", text: "Tapi sekarang... aku nggak menyesal sama sekali.", characters: ["sinta-happy"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-touched"] },
+              { speaker: "Sinta", text: "Kamu membuktikan bahwa cinta nggak mengenal senior-junior.", characters: ["sinta-loving"] },
+              { speaker: "Sinta", text: "Dan aku... sangat mencintaimu.", characters: ["sinta-confession-deep"] },
+              { speaker: "Rifky", text: "...", characters: ["rifky-speechless"] },
+              { speaker: "Narasi", text: "Rifky menatap Sinta dalam-dalam. Matahari terbenam menjadi latar yang sempurna.", characters: ["romantic-moment"] },
+              { speaker: "Rifky", text: "Kak Sinta... boleh aku cium kamu?", characters: ["rifky-asking-kiss"] },
+              { speaker: "Sinta", text: "...!", characters: ["sinta-surprised-blushing"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-considering"] },
+              { speaker: "Sinta", text: "Boleh.", characters: ["sinta-allowing"] },
+              { speaker: "Narasi", text: "Perlahan, Rifky mendekatkan wajahnya. Di bawah langit senja yang memerah, bibir mereka bertemu dalam ciuman pertama yang lembut.", characters: ["first-kiss"] },
+              { speaker: "Narasi", text: "Ciuman yang menyimpan semua perasaan yang selama ini mereka rasakan.", characters: ["kiss-continues"] },
+              { speaker: "Narasi", text: "Cinta, kerinduan, kebahagiaan... semuanya melebur dalam satu momen sempurna.", characters: ["perfect-moment"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 18
+      {
+        chapter: 18,
+        title: "Janji Masa Depan",
+        subtitle: "Bersama, kita akan meraih mimpi...",
+        scenes: [
+          {
+            background: "night",
+            dialogs: [
+              { speaker: "Narasi", text: "Malam terakhir sebelum Sinta kembali ke Jakarta.", characters: [] },
+              { speaker: "Narasi", text: "Keduanya duduk di atap rumah Sinta, menatap bintang.", characters: ["stargazing"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-serious"] },
+              { speaker: "Sinta", text: "Hmm?", characters: ["sinta-listening"] },
+              { speaker: "Rifky", text: "Tahun depan, aku lulus SMA.", characters: ["rifky-planning"] },
+              { speaker: "Sinta", text: "Iya, aku tahu.", characters: ["sinta-nodding"] },
+              { speaker: "Rifky", text: "Aku sudah putuskan... aku akan kuliah di Jakarta juga.", characters: ["rifky-determined"] },
+              { speaker: "Sinta", text: "...benarkah?!", characters: ["sinta-shocked-happy"] },
+              { speaker: "Rifky", text: "Iya. Aku sudah cari-cari kampus yang ada jurusan DKV-nya.", characters: ["rifky-explaining"] },
+              { speaker: "Rifky", text: "Aku mau dekat sama kakak. Dan aku juga mau mengejar impianku.", characters: ["rifky-sincere"] },
+              { speaker: "Sinta", text: "Rifky... tapi kuliah di Jakarta itu mahal...", characters: ["sinta-worried"] },
+              { speaker: "Rifky", text: "Aku akan usaha. Aku akan cari beasiswa, kerja sampingan... apapun.", characters: ["rifky-resolute"] },
+              { speaker: "Rifky", text: "Demi masa depan kita.", characters: ["rifky-meaningful"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-tearful"] },
+              { speaker: "Sinta", text: "Rifky... kamu memang laki-laki yang luar biasa.", characters: ["sinta-admiring"] },
+              { speaker: "Rifky", text: "Itu karena aku punya alasan untuk menjadi luar biasa.", characters: ["rifky-romantic"] },
+              { speaker: "Rifky", text: "Alasan itu adalah kakak.", characters: ["rifky-sweet"] },
+              { speaker: "Sinta", text: "Uuh... Rifky...!", characters: ["sinta-crying-happy"] },
+              { speaker: "Narasi", text: "Sinta memeluk Rifky erat. Malam itu, di bawah taburan bintang, mereka membuat janji.", characters: ["promise-under-stars"] },
+              { speaker: "Rifky", text: "Kak Sinta, aku janji.", characters: ["rifky-promising"] },
+              { speaker: "Sinta", text: "Janji apa?", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Suatu hari nanti, aku akan melamarmu.", characters: ["rifky-proposal-promise"] },
+              { speaker: "Sinta", text: "...!!", characters: ["sinta-blushing-deeply"] },
+              { speaker: "Rifky", text: "Aku serius. Kakak adalah orang yang ingin kuhabiskan hidupku bersamanya.", characters: ["rifky-sincere-deep"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-overwhelmed"] },
+              { speaker: "Sinta", text: "Aku... akan menunggu hari itu.", characters: ["sinta-accepting"] },
+              { speaker: "Rifky", text: "Benarkah?", characters: ["rifky-happy"] },
+              { speaker: "Sinta", text: "Hmm! Tapi kamu harus jadi sukses dulu ya!", characters: ["sinta-teasing"] },
+              { speaker: "Rifky", text: "Hehe, pasti! Demi kakak, aku akan jadi desainer terhebat!", characters: ["rifky-determined"] },
+              { speaker: "Narasi", text: "Di malam yang penuh bintang itu, dua hati muda membuat janji untuk masa depan mereka bersama.", characters: ["starry-promise"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 19
+      {
+        chapter: 19,
+        title: "Perjuangan Terakhir",
+        subtitle: "Satu langkah lagi menuju impian...",
+        scenes: [
+          {
+            background: "classroom",
+            dialogs: [
+              { speaker: "Narasi", text: "Setahun kemudian. Rifky di kelas 12, menghadapi ujian akhir dan pendaftaran kuliah.", characters: ["rifky-studying-hard"] },
+              { speaker: "Rifky", text: "(Aku harus berhasil. Demi masa depanku dan Kak Sinta.)", characters: ["rifky-determined"] },
+              { speaker: "Narasi", text: "Rifky belajar dengan keras. Setiap malam ia belajar hingga larut untuk mendapatkan beasiswa.", characters: ["rifky-working-late"] },
+              { speaker: "Narasi", text: "Sinta selalu menemani lewat video call, memberi semangat dan membantu belajar.", characters: ["video-call-support"] },
+              { speaker: "Sinta (video call)", text: "Rifky, jangan lupa istirahat ya!", characters: ["sinta-concerned"] },
+              { speaker: "Rifky", text: "Sebentar lagi, sayang. Tinggal satu bab lagi.", characters: ["rifky-tired-but-strong"] },
+              { speaker: "Sinta", text: "Kamu memang pekerja keras... tapi jaga kesehatanmu juga.", characters: ["sinta-caring"] },
+              { speaker: "Rifky", text: "Iya, Kak. Makasih sudah selalu menemani.", characters: ["rifky-grateful"] },
+              { speaker: "Sinta", text: "Hehe, sama-sama. Aku juga nggak sabar kamu ke Jakarta!", characters: ["sinta-excited"] }
+            ]
+          },
+          {
+            background: "school",
+            dialogs: [
+              { speaker: "Narasi", text: "Hari pengumuman hasil ujian dan beasiswa.", characters: [] },
+              { speaker: "Narasi", text: "Rifky menatap layar komputer dengan jantung berdebar.", characters: ["rifky-nervous"] },
+              { speaker: "Rifky", text: "(Ya Tuhan... semoga berhasil...)", characters: ["rifky-praying"] },
+              { speaker: "Narasi", text: "Halaman loading terbuka perlahan...", characters: ["loading"] },
+              { speaker: "Narasi", text: "'SELAMAT! Anda dinyatakan LULUS dengan predikat Cum Laude dan mendapatkan BEASISWA PENUH!'", characters: ["announcement"] },
+              { speaker: "Rifky", text: "...!!!", characters: ["rifky-shocked"] },
+              { speaker: "Rifky", text: "AKU BERHASIL!!!", characters: ["rifky-celebrating"] },
+              { speaker: "Narasi", text: "Dengan tangan gemetar, Rifky langsung menelepon Sinta.", characters: ["calling-sinta"] },
+              { speaker: "Sinta", text: "Halo? Rifky? Gimana hasilnya?", characters: ["sinta-anxious"] },
+              { speaker: "Rifky", text: "KAK SINTA! AKU DAPAT BEASISWA! AKU DITERIMA DI JAKARTA!", characters: ["rifky-yelling-happy"] },
+              { speaker: "Sinta", text: "BENARKAH?! RIFKY!!!", characters: ["sinta-screaming-happy"] },
+              { speaker: "Rifky", text: "IYA! KITA AKAN SATU KOTA, KAK!", characters: ["rifky-jumping"] },
+              { speaker: "Sinta", text: "Rifky... aku bangga banget sama kamu...", characters: ["sinta-crying-proud"] },
+              { speaker: "Rifky", text: "Ini semua berkat dukungan kakak. Terima kasih, Kak Sinta.", characters: ["rifky-grateful"] },
+              { speaker: "Sinta", text: "Sekarang kita tinggal menunggu hari itu tiba...", characters: ["sinta-anticipating"] },
+              { speaker: "Rifky", text: "Iya. Sebentar lagi... kita akan bersama.", characters: ["rifky-hopeful"] }
+            ]
+          }
+        ]
+      },
+      
+      // CHAPTER 20: ENDING
+      {
+        chapter: 20,
+        title: "Happily Ever After",
+        subtitle: "Cinta kita akan abadi selamanya...",
+        scenes: [
+          {
+            background: "sunset",
+            dialogs: [
+              { speaker: "Narasi", text: "5 tahun kemudian...", characters: [] },
+              { speaker: "Narasi", text: "Rifky telah menjadi desainer grafis sukses di Jakarta. Sinta juga sudah bekerja sebagai dokter muda.", characters: ["success"] },
+              { speaker: "Narasi", text: "Hubungan mereka telah melewati berbagai cobaan, dan cinta mereka semakin kuat.", characters: ["strong-love"] },
+              { speaker: "Narasi", text: "Suatu sore, Rifky mengajak Sinta ke tempat spesial...", characters: ["special-place"] },
+              { speaker: "Sinta", text: "Rifky, kita mau ke mana sih?", characters: ["sinta-curious"] },
+              { speaker: "Rifky", text: "Sabar, sayang. Sebentar lagi sampai.", characters: ["rifky-mysterious"] },
+              { speaker: "Narasi", text: "Mereka tiba di sebuah bukit yang menghadap laut. Tempat yang sama seperti pantai kencan pertama mereka.", characters: ["hilltop-beach"] },
+              { speaker: "Sinta", text: "Ini kan...!", characters: ["sinta-recognizing"] },
+              { speaker: "Rifky", text: "Iya, tempat kencan pertama kita. Ingat?", characters: ["rifky-nostalgic"] },
+              { speaker: "Sinta", text: "Tentu saja aku ingat. Momen paling indah dalam hidupku.", characters: ["sinta-emotional"] },
+              { speaker: "Rifky", text: "Kak Sinta...", characters: ["rifky-serious"] },
+              { speaker: "Sinta", text: "Ya?", characters: ["sinta-responding"] },
+              { speaker: "Narasi", text: "Rifky berlutut di depan Sinta, mengeluarkan sebuah kotak kecil dari sakunya.", characters: ["rifky-kneeling"] },
+              { speaker: "Sinta", text: "Rifky...!", characters: ["sinta-shocked"] },
+              { speaker: "Rifky", text: "Sinta Maharani...", characters: ["rifky-proposal"] },
+              { speaker: "Rifky", text: "7 tahun yang lalu, aku bertemu denganmu di koridor sekolah.", characters: ["rifky-remembering"] },
+              { speaker: "Rifky", text: "Sejak hari itu, hidupku berubah. Aku menemukan alasan untuk berjuang.", characters: ["rifky-sincere"] },
+              { speaker: "Rifky", text: "Kamu adalah cahayaku, semangatku, dan cintaku.", characters: ["rifky-poetic"] },
+              { speaker: "Rifky", text: "Dan sekarang, aku ingin bertanya...", characters: ["rifky-asking"] },
+              { speaker: "Rifky", text: "Maukah kamu menjadi istriku, dan bersama selamanya?", characters: ["rifky-proposal-final"] },
+              { speaker: "Sinta", text: "...", characters: ["sinta-speechless"] },
+              { speaker: "Narasi", text: "Air mata bahagia mengalir dari mata Sinta. Impian yang ia nantikan akhirnya terwujud.", characters: ["sinta-happy-tears"] },
+              { speaker: "Sinta", text: "Rifky...", characters: ["sinta-choking"] },
+              { speaker: "Sinta", text: "Ya. Ya! Seribu kali ya!", characters: ["sinta-accepting-proposal"] },
+              { speaker: "Narasi", text: "Rifky memasangkan cincin di jari Sinta dengan tangan gemetar bahagia.", characters: ["ring-moment"] },
+              { speaker: "Narasi", text: "Keduanya berpelukan erat, dengan matahari terbenam sebagai saksi.", characters: ["sunset-embrace"] },
+              { speaker: "Rifky", text: "Aku mencintaimu, Sinta. Selalu dan selamanya.", characters: ["rifky-loving-final"] },
+              { speaker: "Sinta", text: "Aku juga mencintaimu, Rifky. Terima kasih sudah hadir dalam hidupku.", characters: ["sinta-loving-final"] },
+              { speaker: "Narasi", text: "Dan di bawah langit senja yang memerah, dua insan itu berciuman, memulai babak baru dalam kehidupan mereka.", characters: ["final-kiss"] },
+              { speaker: "Narasi", text: "Cinta yang bermula dari sebuah tabrakan di koridor sekolah...", characters: ["reflection"] },
+              { speaker: "Narasi", text: "...kini menjadi ikatan suci yang akan mereka jaga seumur hidup.", characters: ["reflection-2"] },
+              { speaker: "Narasi", text: "THE END", characters: ["the-end"] },
+              { speaker: "Narasi", text: "💕 Terima kasih sudah membaca cerita cinta Rifky dan Sinta 💕", characters: ["credits"] },
+              { speaker: "Narasi", text: "Semoga kalian juga menemukan cinta sejati yang tulus dan abadi seperti mereka.", characters: ["final-message"] }
+            ]
+          }
+        ]
+      }
+    ];
+    
+    // ============ CHARACTER RENDERING ============
+    function renderCharacter(characterId, position) {
+      const characters = {
+        // Rifky variations
+        'rifky-normal': { color: '#4a5568', expression: 'neutral', hair: '#2d3748' },
+        'rifky-smile': { color: '#4a5568', expression: 'happy', hair: '#2d3748' },
+        'rifky-blush': { color: '#4a5568', expression: 'blush', hair: '#2d3748' },
+        'rifky-nervous': { color: '#4a5568', expression: 'nervous', hair: '#2d3748' },
+        'rifky-thinking': { color: '#4a5568', expression: 'thinking', hair: '#2d3748' },
+        'rifky-happy': { color: '#4a5568', expression: 'very-happy', hair: '#2d3748' },
+        'rifky-surprised': { color: '#4a5568', expression: 'surprised', hair: '#2d3748' },
+        'rifky-lovestruck': { color: '#4a5568', expression: 'lovestruck', hair: '#2d3748' },
+        'rifky-sad': { color: '#4a5568', expression: 'sad', hair: '#2d3748' },
+        'rifky-determined': { color: '#4a5568', expression: 'determined', hair: '#2d3748' },
+        'rifky-panic': { color: '#4a5568', expression: 'panic', hair: '#2d3748' },
+        'rifky-shock': { color: '#4a5568', expression: 'shock', hair: '#2d3748' },
+        'rifky-worried': { color: '#4a5568', expression: 'worried', hair: '#2d3748' },
+        // Sinta variations  
+        'sinta-normal': { color: '#ed64a6', expression: 'neutral', hair: '#1a1a2e', female: true },
+        'sinta-smile': { color: '#ed64a6', expression: 'happy', hair: '#1a1a2e', female: true },
+        'sinta-blush': { color: '#ed64a6', expression: 'blush', hair: '#1a1a2e', female: true },
+        'sinta-shy': { color: '#ed64a6', expression: 'shy', hair: '#1a1a2e', female: true },
+        'sinta-happy': { color: '#ed64a6', expression: 'very-happy', hair: '#1a1a2e', female: true },
+        'sinta-curious': { color: '#ed64a6', expression: 'curious', hair: '#1a1a2e', female: true },
+        'sinta-surprised': { color: '#ed64a6', expression: 'surprised', hair: '#1a1a2e', female: true },
+        'sinta-sad': { color: '#ed64a6', expression: 'sad', hair: '#1a1a2e', female: true },
+        'sinta-worried': { color: '#ed64a6', expression: 'worried', hair: '#1a1a2e', female: true },
+        'sinta-laugh': { color: '#ed64a6', expression: 'laughing', hair: '#1a1a2e', female: true },
+        'sinta-thinking': { color: '#ed64a6', expression: 'thinking', hair: '#1a1a2e', female: true },
+        'sinta-reading': { color: '#ed64a6', expression: 'reading', hair: '#1a1a2e', female: true },
+        'sinta-crying-happy': { color: '#ed64a6', expression: 'happy-cry', hair: '#1a1a2e', female: true },
+        'sinta-hurt': { color: '#ed64a6', expression: 'hurt', hair: '#1a1a2e', female: true },
+        'sinta-jealous': { color: '#ed64a6', expression: 'jealous', hair: '#1a1a2e', female: true },
+        'sinta-shock': { color: '#ed64a6', expression: 'shock', hair: '#1a1a2e', female: true }
+      };
+      
+      const char = characters[characterId];
+      if (!char) return '';
+      
+      const isLeft = position === 'left';
+      const animClass = isLeft ? 'slide-left' : 'slide-right';
+      
+      return `
+        <div class="character ${animClass} character-float" style="transform: ${isLeft ? '' : 'scaleX(-1)'}">
+          <svg width="180" height="320" viewBox="0 0 180 320">
+            <defs>
+              <linearGradient id="charGrad${position}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:${char.color}"/>
+                <stop offset="100%" style="stop-color:#2d3748"/>
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#fbd38d"/>
+                <stop offset="100%" style="stop-color:#f6ad55"/>
+              </linearGradient>
+            </defs>
+            
+            <!-- Shadow -->
+            <ellipse cx="90" cy="310" rx="50" ry="10" fill="rgba(0,0,0,0.3)"/>
+            
+            <!-- Body/Clothes -->
+            ${char.female ? `
+              <!-- Female body - dress -->
+              <path d="M50 150 Q90 140 130 150 L140 280 Q90 300 40 280 Z" fill="url(#charGrad${position})"/>
+              <path d="M55 155 Q90 145 125 155 L130 170 Q90 165 50 170 Z" fill="#ffffff" opacity="0.3"/>
+            ` : `
+              <!-- Male body - shirt -->
+              <rect x="55" y="150" width="70" height="110" rx="10" fill="url(#charGrad${position})"/>
+              <rect x="60" y="155" width="60" height="20" fill="#ffffff" opacity="0.2"/>
+              <!-- Pants -->
+              <rect x="55" y="260" width="30" height="50" rx="5" fill="#2d3748"/>
+              <rect x="95" y="260" width="30" height="50" rx="5" fill="#2d3748"/>
+            `}
+            
+            <!-- Neck -->
+            <rect x="80" y="130" width="20" height="25" fill="url(#skinGrad)"/>
+            
+            <!-- Head -->
+            <ellipse cx="90" cy="100" rx="42" ry="45" fill="url(#skinGrad)"/>
+            
+            <!-- Hair -->
+            ${char.female ? `
+              <path d="M45 80 Q45 40 90 35 Q135 40 135 80 Q140 140 125 180 L90 160 L55 180 Q40 140 45 80" fill="${char.hair}"/>
+              <path d="M50 80 Q70 70 90 75 Q110 70 130 80" stroke="${char.hair}" stroke-width="15" fill="none"/>
+            ` : `
+              <path d="M50 85 Q50 50 90 45 Q130 50 130 85 Q135 70 125 60 Q90 35 55 60 Q45 70 50 85" fill="${char.hair}"/>
+            `}
+            
+            <!-- Face features -->
+            <!-- Eyes -->
+            <g class="character-eyes">
+              <ellipse cx="72" cy="95" rx="8" ry="10" fill="white"/>
+              <ellipse cx="108" cy="95" rx="8" ry="10" fill="white"/>
+              <circle cx="74" cy="97" r="5" fill="#2d3748"/>
+              <circle cx="110" cy="97" r="5" fill="#2d3748"/>
+              <circle cx="76" cy="95" r="2" fill="white"/>
+              <circle cx="112" cy="95" r="2" fill="white"/>
+            </g>
+            
+            <!-- Eyebrows -->
+            <path d="M62 82 Q72 78 82 82" stroke="#2d3748" stroke-width="2.5" fill="none"/>
+            <path d="M98 82 Q108 78 118 82" stroke="#2d3748" stroke-width="2.5" fill="none"/>
+            
+            <!-- Nose -->
+            <path d="M90 100 L88 115 Q90 117 92 115 Z" fill="#d69e64" opacity="0.5"/>
+            
+            <!-- Mouth based on expression -->
+            ${getExpressionMouth(char.expression)}
+            
+            <!-- Blush if applicable -->
+            ${char.expression.includes('blush') || char.expression === 'shy' || char.expression === 'lovestruck' ? `
+              <ellipse cx="65" cy="110" rx="10" ry="5" fill="#ff9999" class="blush" opacity="0.5"/>
+              <ellipse cx="115" cy="110" rx="10" ry="5" fill="#ff9999" class="blush" opacity="0.5"/>
+            ` : ''}
+            
+            <!-- Arms -->
+            ${char.female ? `
+              <path d="M50 160 Q30 180 35 220" stroke="url(#skinGrad)" stroke-width="12" fill="none" stroke-linecap="round"/>
+              <path d="M130 160 Q150 180 145 220" stroke="url(#skinGrad)" stroke-width="12" fill="none" stroke-linecap="round"/>
+            ` : `
+              <path d="M55 160 Q35 180 40 220" stroke="url(#charGrad${position})" stroke-width="15" fill="none" stroke-linecap="round"/>
+              <path d="M125 160 Q145 180 140 220" stroke="url(#charGrad${position})" stroke-width="15" fill="none" stroke-linecap="round"/>
+              <!-- Hands -->
+              <circle cx="40" cy="225" r="10" fill="url(#skinGrad)"/>
+              <circle cx="140" cy="225" r="10" fill="url(#skinGrad)"/>
+            `}
+          </svg>
+        </div>
+      `;
+    }
+    
+    function getExpressionMouth(expression) {
+      switch(expression) {
+        case 'happy':
+        case 'very-happy':
+          return '<path d="M75 125 Q90 140 105 125" stroke="#c53030" stroke-width="3" fill="none"/>';
+        case 'sad':
+        case 'hurt':
+          return '<path d="M75 130 Q90 120 105 130" stroke="#c53030" stroke-width="3" fill="none"/>';
+        case 'surprised':
+        case 'shock':
+          return '<ellipse cx="90" cy="128" rx="8" ry="10" fill="#c53030"/>';
+        case 'nervous':
+        case 'worried':
+          return '<path d="M80 128 Q90 125 100 128" stroke="#c53030" stroke-width="3" fill="none"/>';
+        case 'laughing':
+          return '<path d="M75 122 Q90 145 105 122" stroke="#c53030" stroke-width="3" fill="#ffcccc"/>';
+        case 'thinking':
+          return '<path d="M80 128 L100 128" stroke="#c53030" stroke-width="3" fill="none"/>';
+        case 'lovestruck':
+          return '<path d="M78 125 Q90 138 102 125" stroke="#c53030" stroke-width="2" fill="none"/>';
+        default:
+          return '<path d="M80 128 Q90 132 100 128" stroke="#c53030" stroke-width="2" fill="none"/>';
+      }
+    }
+    
+    // ============ GAME LOGIC ============
+    function showChapterOverlay(chapter, title, subtitle) {
+      const overlay = document.getElementById('chapterOverlay');
+      document.getElementById('chapterTitle').textContent = `${chapter}. ${title}`;
+      document.getElementById('chapterSubtitle').textContent = subtitle;
+      overlay.classList.remove('hidden');
+      
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 3000);
+    }
+    
+    function updateProgress() {
+      let totalDialogs = 0;
+      let currentPosition = 0;
+      
+      story.forEach((chapter, cIndex) => {
+        chapter.scenes.forEach((scene, sIndex) => {
+          scene.dialogs.forEach((dialog, dIndex) => {
+            totalDialogs++;
+            if (cIndex < currentChapter || 
+                (cIndex === currentChapter && sIndex < currentScene) ||
+                (cIndex === currentChapter && sIndex === currentScene && dIndex < currentDialog)) {
+              currentPosition++;
+            }
+          });
+        });
+      });
+      
+      const progress = (currentPosition / totalDialogs) * 100;
+      document.getElementById('progressBar').style.width = `${progress}%`;
+    }
+    
+    function setBackground(bg) {
+      const bgElement = document.getElementById('sceneBackground');
+      bgElement.className = 'absolute inset-0 transition-all duration-1000';
+      
+      switch(bg) {
+        case 'school':
+          bgElement.classList.add('bg-school');
+          break;
+        case 'sunset':
+          bgElement.classList.add('bg-sunset');
+          break;
+        case 'night':
+          bgElement.classList.add('bg-night');
+          break;
+        case 'rain':
+          bgElement.classList.add('bg-rain');
+          break;
+        case 'classroom':
+          bgElement.classList.add('bg-classroom');
+          break;
+        case 'rooftop':
+          bgElement.classList.add('bg-rooftop');
+          break;
+        default:
+          bgElement.classList.add('bg-school');
+      }
+    }
+    
+    function renderCharacters(characterIds) {
+      const container = document.getElementById('charactersContainer');
+      container.innerHTML = '';
+      
+      if (characterIds.length === 0) return;
+      
+      if (characterIds.length === 1) {
+        container.innerHTML = renderCharacter(characterIds[0], 'center');
+      } else {
+        container.innerHTML = `
+          ${renderCharacter(characterIds[0], 'left')}
+          ${renderCharacter(characterIds[1], 'right')}
+        `;
+      }
+    }
+    
+    function showDialog() {
+      const chapter = story[currentChapter];
+      if (!chapter) {
+        // Game finished
+        showEnding();
+        return;
+      }
+      
+      const scene = chapter.scenes[currentScene];
+      if (!scene) {
+        // Move to next chapter
+        currentChapter++;
+        currentScene = 0;
+        currentDialog = 0;
+        if (currentChapter < story.length) {
+          showChapterOverlay(story[currentChapter].chapter, story[currentChapter].title, story[currentChapter].subtitle);
+          setTimeout(showDialog, 3000);
+        } else {
+          showEnding();
+        }
+        return;
+      }
+      
+      const dialog = scene.dialogs[currentDialog];
+      if (!dialog) {
+        // Move to next scene
+        currentScene++;
+        currentDialog = 0;
+        showDialog();
+        return;
+      }
+      
+      // Show chapter overlay at the start of each chapter
+      if (currentScene === 0 && currentDialog === 0) {
+        showChapterOverlay(chapter.chapter, chapter.title, chapter.subtitle);
+        setBackground(scene.background);
+      } else if (scene.background) {
+        setBackground(scene.background);
+      }
+      
+      // Update speaker
+      const speakerEl = document.getElementById('speakerName');
+      speakerEl.textContent = dialog.speaker;
+      
+      // Style speaker name based on character
+      if (dialog.speaker === 'Rifky') {
+        speakerEl.style.background = 'linear-gradient(135deg, #4a5568, #2d3748)';
+      } else if (dialog.speaker === 'Sinta') {
+        speakerEl.style.background = 'linear-gradient(135deg, #ed64a6, #d53f8c)';
+      } else {
+        speakerEl.style.background = 'linear-gradient(135deg, #533483, #e94560)';
+      }
+      
+      // Render characters
+      renderCharacters(dialog.characters);
+      
+      // Type dialog text with animation
+      typeText(dialog.text);
+      
+      // Handle choices if any
+      const choicesContainer = document.getElementById('choicesContainer');
+      if (dialog.choices) {
+        choicesContainer.innerHTML = '';
+        dialog.choices.forEach((choice, index) => {
+          const btn = document.createElement('button');
+          btn.className = 'choice-btn text-left';
+          btn.innerHTML = `${index + 1}. ${choice.text}`;
+          btn.onclick = () => selectChoice(choice.next);
+          choicesContainer.appendChild(btn);
+        });
+        choicesContainer.classList.remove('hidden');
+      } else {
+        choicesContainer.classList.add('hidden');
+      }
+      
+      updateProgress();
+    }
+    
+    function typeText(text) {
+      const dialogEl = document.getElementById('dialogText');
+      dialogEl.innerHTML = '';
+      let i = 0;
+      
+      function type() {
+        if (i < text.length) {
+          dialogEl.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, 30);
+        }
+      }
+      type();
+    }
+    
+    function selectChoice(nextId) {
+      savedChoices.push(nextId);
+      
+      // Find the scene with the matching id
+      const chapter = story[currentChapter];
+      for (let i = 0; i < chapter.scenes.length; i++) {
+        if (chapter.scenes[i].id === nextId) {
+          currentScene = i;
+          currentDialog = 0;
+          showDialog();
+          return;
+        }
+      }
+      
+      // If no matching scene, just continue
+      nextDialog();
+    }
+    
+    function nextDialog() {
+      currentDialog++;
+      showDialog();
+    }
+    
+    function previousDialog() {
+      if (currentDialog > 0) {
+        currentDialog--;
+      } else if (currentScene > 0) {
+        currentScene--;
+        const scene = story[currentChapter].scenes[currentScene];
+        currentDialog = scene.dialogs.length - 1;
+      } else if (currentChapter > 0) {
+        currentChapter--;
+        const chapter = story[currentChapter];
+        currentScene = chapter.scenes.length - 1;
+        currentDialog = chapter.scenes[currentScene].dialogs.length - 1;
+      }
+      showDialog();
+    }
+    
+    function showEnding() {
+      document.getElementById('gameScreen').innerHTML = `
+        <div class="h-full w-full flex flex-col items-center justify-center bg-gradient-to-b from-pink-900 via-purple-900 to-indigo-900">
+          <div class="text-center fade-in">
+            <h1 class="text-5xl font-bold text-pink-300 mb-4">💕 THE END 💕</h1>
+            <p class="text-2xl text-pink-200 mb-8 novel-text italic">
+              "Cinta yang tulus akan selalu menemukan jalannya..."
+            </p>
+            <p class="text-lg text-pink-300 mb-8">
+              Terima kasih sudah membaca cerita cinta Rifky dan Sinta!
+            </p>
+            <button onclick="goToMenu()" class="choice-btn text-lg px-8 py-4">
+              🏠 Kembali ke Menu
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    
+    // ============ GAME CONTROL ============
+    function startGame() {
+      currentChapter = 0;
+      currentScene = 0;
+      currentDialog = 0;
+      savedChoices = [];
+      
+      document.getElementById('mainMenu').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      
+      showDialog();
+    }
+    
+    async function continueGame() {
+      // Try to load saved game
+      if (gameData.length > 0) {
+        const save = gameData[gameData.length - 1];
+        currentChapter = save.chapter || 0;
+        currentScene = save.scene || 0;
+        currentDialog = 0;
+        
+        document.getElementById('mainMenu').classList.add('hidden');
+        document.getElementById('gameScreen').classList.remove('hidden');
+        showDialog();
+      } else {
+        startGame();
+      }
+    }
+    
+    async function saveGame() {
+      const saveData = {
+        chapter: currentChapter,
+        scene: currentScene,
+        choices: JSON.stringify(savedChoices),
+        timestamp: new Date().toISOString()
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(saveData);
+        if (result.isOk) {
+          showSaveNotification();
+        }
+      } else {
+        showSaveNotification();
+      }
+    }
+    
+    function showSaveNotification() {
+      const notification = document.getElementById('saveNotification');
+      notification.classList.remove('hidden');
+      setTimeout(() => {
+        notification.classList.add('hidden');
+      }, 2000);
+    }
+    
+    function goToMenu() {
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('mainMenu').classList.remove('hidden');
+      
+      // Reset game screen
+      document.getElementById('gameScreen').innerHTML = `
+        <div id="sceneBackground" class="absolute inset-0 transition-all duration-1000 bg-school">
+          <div id="bgElements"></div>
+        </div>
+        <div id="charactersContainer" class="absolute bottom-32 left-0 right-0 flex justify-center items-end gap-4 px-4"></div>
+        <div id="chapterOverlay" class="absolute inset-0 bg-black bg-opacity-80 flex items-center justify-center z-40 hidden">
+          <div class="text-center fade-in">
+            <p class="text-pink-400 text-xl mb-2">Chapter</p>
+            <h2 id="chapterTitle" class="text-4xl md:text-6xl font-bold text-white mb-4" style="font-family: 'Crimson Text', serif;"></h2>
+            <p id="chapterSubtitle" class="text-xl text-pink-300 italic"></p>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-30">
+          <div class="dialog-box p-6 max-w-4xl mx-auto">
+            <div id="speakerName" class="name-tag text-white mb-2">Narasi</div>
+            <div id="dialogText" class="novel-text text-xl md:text-2xl leading-relaxed text-gray-100 min-h-[100px] mb-4">Klik untuk memulai cerita...</div>
+            <div id="choicesContainer" class="flex flex-col gap-3 hidden"></div>
+            <div class="flex justify-between items-center mt-4 pt-4 border-t border-pink-800">
+              <button onclick="previousDialog()" class="text-pink-400 hover:text-pink-300 transition-colors">◀ Sebelumnya</button>
+              <div class="flex gap-4">
+                <button onclick="saveGame()" class="text-pink-400 hover:text-pink-300 transition-colors text-sm">💾 Simpan</button>
+                <button onclick="goToMenu()" class="text-pink-400 hover:text-pink-300 transition-colors text-sm">🏠 Menu</button>
+              </div>
+              <button onclick="nextDialog()" class="text-pink-400 hover:text-pink-300 transition-colors">Lanjut ▶</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    // ============ MUSIC CONTROL ============
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+      const icon = document.getElementById('musicIcon');
+      
+      if (isPlaying) {
+        music.pause();
+        btn.classList.remove('playing');
+        icon.innerHTML = '<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>';
+      } else {
+        music.play().catch(() => {
+          console.log('Audio autoplay blocked');
+        });
+        btn.classList.add('playing');
+        icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      }
+      isPlaying = !isPlaying;
+    }
+    
+    // ============ CLICK HANDLERS ============
+    document.addEventListener('click', (e) => {
+      // If game is showing and click is not on a button or choice
+      if (!document.getElementById('gameScreen').classList.contains('hidden') &&
+          !e.target.closest('button') &&
+          !e.target.closest('.choice-btn')) {
+        nextDialog();
+      }
+    });
+    
+    // ============ INITIALIZATION ============
+    const dataHandler = {
+      onDataChanged(data) {
+        gameData = data;
+      }
+    };
+    
+    async function initSDKs() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (cfg) => {
+            config = { ...defaultConfig, ...cfg };
+            document.getElementById('gameTitle').textContent = config.game_title || defaultConfig.game_title;
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+              },
+              {
+                get: () => cfg.bg_color || defaultConfig.bg_color,
+                set: (v) => { cfg.bg_color = v; window.elementSdk.setConfig({ bg_color: v }); }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+              },
+              {
+                get: () => cfg.surface_color || defaultConfig.surface_color,
+                set: (v) => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['game_title', cfg.game_title || defaultConfig.game_title]
+          ])
+        });
+      }
+      
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        await window.dataSdk.init(dataHandler);
+      }
+    }
+    
+    initSDKs();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d074007f1ebe778',t:'MTc3MTUxOTY4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
